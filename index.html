@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Tempo Canela">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Outfit:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Lilita+One&family=Outfit:wght@400;600;700&display=swap">
 <style>
 /* Layout: one column of stacked panels, summary (agora + consenso) before detail (tabela, gráfico, widgets, links) */
 :root {
@@ -263,56 +263,45 @@ footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
   .day .rain { grid-area: rain; } .day .agree { grid-area: agree; align-self: end; justify-self: end; }
 }
 @media (prefers-reduced-motion: no-preference) { .rain .pbar i { transition: all .4s ease; } }
-/* ---------- Alpen Park view (?alpen): 10 days, rain in the morning and afternoon only ----------
-   Alpen Park's own typefaces (Brother, CapturaNow) are licensed to their site, so close free ones stand in:
-   Barlow Condensed for the condensed display face, Outfit for the geometric text face; colours from their site. */
+/* ---------- Alpen Park view (?alpen): compact, for a pop-up on the park's site ----------
+   Alpen Park brand guide: colours Sol #FE8616, Violeta #8616FE, Névoa #F4F6F3, Folha #8EFE16, Céu #168EFE,
+   gradient Crepúsculo (Sol + Violeta); type Brother (titles) and Captura Now (text). Their font files on
+   alpenpark.com.br carry no cross-site permission (no CORS) and are licensed to the park, so they are named first
+   (used wherever they are installed) and Lilita One and Outfit stand in. */
 .alpen-view { display: none; }
-body.alpen { background: #f4effc; }
+body.alpen { background: #f4f6f3; margin: 0; }
 body.alpen .wrap { display: none; }
 body.alpen .alpen-view { display: block; }
-.alpen-view { --ap-purple: #841bf4; --ap-orange: #fd8419; --ap-green: #2f9e44; --ap-pink: #cc3366; --ap-ink: #22172e; --ap-muted: #6b5f7a;
-  font-family: 'Outfit', system-ui, sans-serif; color: var(--ap-ink); max-width: 720px; margin: 0 auto; padding: 0 16px 32px; }
-.ap-head { background: var(--ap-purple); color: #fff; margin: 0 -16px; padding: 22px 20px 20px; border-radius: 0 0 22px 22px; }
-.ap-brand { font: 700 15px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
-.ap-head h1 { font: 700 clamp(30px, 8vw, 44px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .01em; margin: 6px 0 4px; }
-.ap-sub { margin: 0; font-size: 15px; opacity: .92; }
-.ap-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 6px; font-size: 13px; color: var(--ap-muted); }
-.ap-tools a { color: var(--ap-purple); font-weight: 600; }
-.ap-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ap-muted); margin: 4px 0 12px; }
-.ap-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-.ap-days { display: grid; gap: 8px; }
-.ap-day { display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; background: #fff; border-radius: 16px; padding: 10px; box-shadow: 0 1px 0 rgba(34,23,46,.06); }
-.ap-date { display: flex; flex-direction: column; justify-content: center; }
-.ap-date b { font: 700 20px/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; }
-.ap-date span { font-size: 13px; color: var(--ap-muted); }
-.ap-p { min-width: 0; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; background: #f1fbf3; color: var(--ap-green); }
-.ap-p.poss { background: #fff2e6; color: #b85400; }
-.ap-p.prob { background: #f1e6fe; color: var(--ap-purple); }
-.ap-p.past { background: #f3f1f5; color: #a59cae; }
-.ap-p .ap-pl { font: 600 12px 'Outfit', sans-serif; color: var(--ap-muted); text-transform: uppercase; letter-spacing: .06em; }
-.ap-p .ap-pc { font: 700 30px/1 'Barlow Condensed', sans-serif; }
-.ap-p .ap-pw { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
-.ap-p .ap-conv { color: var(--ap-pink); font-size: 12px; font-weight: 700; margin-top: 4px; }
-.ap-foot { margin-top: 18px; font-size: 12.5px; color: var(--ap-muted); line-height: 1.5; }
-.ap-foot a { color: var(--ap-purple); }
-@media (max-width: 380px) { .ap-day { grid-template-columns: 62px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 8px; } .ap-p { padding: 7px 8px; } .ap-p .ap-pc { font-size: 26px; } }
+.alpen-view { --sol: #fe8616; --violeta: #8616fe; --nevoa: #f4f6f3; --folha: #8efe16; --ink: #1f1a29; --muted: #6c6676;
+  font-family: 'CapturaNow', 'Outfit', system-ui, sans-serif; color: var(--ink); width: 100%; max-width: 360px; margin: 0 auto; padding: 0 0 8px; }
+.ap-head { background: linear-gradient(120deg, var(--sol), var(--violeta)); color: #fff; padding: 10px 12px 9px; border-radius: 0 0 14px 14px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ap-head h1 { font: 400 22px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+.ap-head small { font-size: 11px; opacity: .95; white-space: nowrap; }
+.ap-table { width: 100%; border-collapse: separate; border-spacing: 0 3px; margin-top: 4px; }
+.ap-table th { font: 700 10.5px 'CapturaNow', 'Outfit', sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding: 2px 0 0; }
+.ap-table th:first-child { text-align: left; padding-left: 8px; }
+.ap-table td { background: #fff; padding: 4px 6px; height: 26px; }
+.ap-table td:first-child { border-radius: 8px 0 0 8px; padding-left: 8px; white-space: nowrap; }
+.ap-table td:last-child { border-radius: 0 8px 8px 0; }
+.ap-d b { font: 400 15px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; }
+.ap-d span { font-size: 11px; color: var(--muted); margin-left: 3px; }
+.ap-c { text-align: center; white-space: nowrap; }
+.ap-c .pc { display: inline-block; min-width: 40px; font: 700 13px 'CapturaNow', 'Outfit', sans-serif; padding: 2px 6px; border-radius: 999px; background: #e9fbd6; color: #3d7a00; }
+.ap-c.poss .pc { background: #ffe9d4; color: #b35400; }
+.ap-c.prob .pc { background: var(--violeta); color: #fff; }
+.ap-c .mm { display: inline-block; min-width: 40px; font-size: 12px; color: var(--ink); margin-left: 4px; text-align: left; }
+.ap-c .cv { color: #d6336c; font-weight: 700; margin-left: 2px; }
+.ap-c.past { color: #b3adba; font-size: 12px; }
+.ap-foot { margin: 4px 8px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+.ap-foot a { color: var(--violeta); }
 </style>
 </head>
 <body>
 <div class="alpen-view" id="alpen-view">
-  <header class="ap-head">
-    <div class="ap-brand">Alpen Park · Canela</div>
-    <h1 data-de="Regen am Vormittag und Nachmittag">Chuva de manhã e de tarde</h1>
-    <p class="ap-sub" data-de="Nächste 10 Tage">Próximos 10 dias</p>
-  </header>
-  <div class="ap-tools"><span id="ap-updated">Carregando…</span><a href="./">Página completa</a></div>
-  <div class="ap-legend">
-    <span><i style="background:#2f9e44"></i><span data-de="trocken (unter 20 %)">seco (menos de 20%)</span></span>
-    <span><i style="background:#fd8419"></i><span data-de="Regen möglich (20–49 %)">chuva possível (20–49%)</span></span>
-    <span><i style="background:#841bf4"></i><span data-de="Regen wahrscheinlich (ab 50 %)">chuva provável (50% ou mais)</span></span>
-  </div>
-  <div class="ap-days" id="ap-days"></div>
-  <p class="ap-foot" data-de-html='Regenwahrscheinlichkeit irgendwann im Zeitraum: Vormittag 6–12 Uhr, Nachmittag 12–18 Uhr; aus 82 Ensemble-Szenarien (ECMWF und GFS), an der INMET-Station Canela kalibriert. ⚡ Unwettergefahr: ein Modell erwartet 10 L/qm oder mehr in einer Stunde dieses Zeitraums. Dieselben Zahlen wie auf der vollständigen Seite &lt;a href="./?lang=de"&gt;Wetter in Canela&lt;/a&gt;.'>Chance de chover em algum momento do período: manhã 6–12h, tarde 12–18h; vem de 82 cenários dos ensembles (ECMWF e GFS), calibrada com a estação do INMET em Canela. ⚡ risco de temporal: algum modelo prevê 10 mm ou mais numa hora desse período. Os números são os mesmos da página completa <a href="./">Tempo em Canela</a>.</p>
+  <header class="ap-head"><h1>Chuva em Canela</h1><small id="ap-updated">carregando…</small></header>
+  <table class="ap-table"><thead><tr><th></th><th>Manhã</th><th>Tarde</th></tr></thead><tbody id="ap-days"></tbody></table>
+  <p class="ap-foot">% = chance de chover no período (manhã 6–12h, tarde 12–18h) · mm = quanto chove, se chover · <span class="cv" style="color:#d6336c">⚡</span> = risco de temporal. <a href="https://rfens1958.github.io/tempo-canela/" target="_blank" rel="noopener">Previsão completa</a></p>
 </div>
 <div class="wrap">
 
@@ -1464,29 +1453,38 @@ function convectiveRisk(date, sources, fromKey = localHourKey(new Date()), toKey
 const convTitle = (cv) => T(`${cv.n} ${cv.n === 1 ? 'modelo prevê' : 'modelos preveem'} ${CONV_MM} mm ou mais numa só hora (até ${fmt(cv.max)} mm, por volta das ${cv.hour}h): risco de aguaceiro convectivo, com hora e lugar incertos. Nos 6 meses conferidos com a estação de Canela, este sinal avisou 5 de 6 aguaceiros.`,
   `${cv.n} ${cv.n === 1 ? 'Modell erwartet' : 'Modelle erwarten'} ${CONV_MM} L/qm oder mehr in einer Stunde (bis ${fmt(cv.max)} L/qm, gegen ${cv.hour} Uhr): Gefahr eines konvektiven Starkregens, Zeit und Ort unsicher. In 6 Monaten an der Station Canela erkannte dieses Signal 5 von 6 Starkregen.`);
 
-// Alpen Park view: each day's morning (6–12h) and afternoon (12–18h) rain chance, from the same periodsOf() as the
-// 10 days (calibrated the same way), plus the downpour signal (a model with 10 mm or more in one hour of the period)
+// Alpen Park view (compact pop-up): each day's morning (6–12h) and afternoon (12–18h) rain chance, from the same
+// periodsOf() as the 10 days (calibrated the same way), the amount if it rains in that period, and the downpour signal
+// (a model with 10 mm or more in one hour of the period)
+function periodAmount(date, p, sources) {
+  // Like the day's figure: median of the sources' period totals among those that put rain there (0.5 mm or more,
+  // the period's own wet line); today only the hours ahead
+  const nowKey = localHourKey(new Date());
+  const keys = Array.from({ length: 6 }, (_, j) => `${date}T${String(p * 6 + j).padStart(2, '0')}:00`).filter((k) => k > nowKey);
+  const sums = sources.filter((s) => keys.length && keys.every((k) => s.hourly[k]?.p != null)).map((s) => keys.reduce((a, k) => a + s.hourly[k].p, 0));
+  const wet = sums.filter((v) => v >= 0.5);
+  return { wet: wet.length ? median(wet) : null, all: median(sums) };
+}
 function renderAlpen(cons, ensAll, sources) {
   const nowKey = localHourKey(new Date());
   const pad = (h) => String(h).padStart(2, '0');
   const cell = (c, x) => {
-    const name = PERIOD_NAME[x.p];
-    if (x.past) return `<div class="ap-p past"><span class="ap-pl">${name}</span><span class="ap-pw">${T('já passou', 'vorbei')}</span></div>`;
+    if (x.past) return `<td class="ap-c past">—</td>`;
     const ch = x.chance;
-    const cls = ch == null ? 'poss' : ch >= 50 ? 'prob' : ch >= 20 ? 'poss' : 'dry';
-    const word = ch == null ? T('sem dados', 'keine Daten') : ch >= 50 ? T('chuva provável', 'Regen wahrscheinlich') : ch >= 20 ? T('chuva possível', 'Regen möglich') : T('seco', 'trocken');
+    const cls = ch == null ? 'poss' : ch >= 50 ? 'prob' : ch >= 20 ? 'poss' : '';
+    const a = periodAmount(c.date, x.p, sources);
+    const mm = ch != null && ch < 20 ? ((a.all ?? 0) < 0.2 ? '0 mm' : '< 1 mm')
+      : a.wet != null ? `${fmt(a.wet, a.wet < 10 ? 1 : 0)} mm` : (a.all ?? 0) >= 0.2 ? '< 1 mm' : '0 mm';
     const from = `${c.date}T${pad(x.p * 6 - 1)}:00`, to = `${c.date}T${pad(x.p * 6 + 5)}:00`;
     const cv = convectiveRisk(c.date, sources, from > nowKey ? from : nowKey, to);
-    return `<div class="ap-p ${cls === 'dry' ? '' : cls}" ${cv ? `title="${esc(convTitle(cv))}"` : ''}><span class="ap-pl">${name}</span>
-      <span class="ap-pc">${ch == null ? '–' : ch + '%'}</span>
-      <span class="ap-pw">${word}</span>${cv ? `<span class="ap-conv">⚡ ${T('risco de temporal', 'Unwettergefahr')}</span>` : ''}</div>`;
+    return `<td class="ap-c ${cls}" title="${esc(`${PERIOD_NAME[x.p]}: ${ch ?? '–'}% de chance de chuva; se chover, cerca de ${mm}${cv ? '. ' + convTitle(cv) : ''}`)}"><span class="pc">${ch == null ? '–' : ch + '%'}</span><span class="mm">${mm}${cv ? '<span class="cv">⚡</span>' : ''}</span></td>`;
   };
   $('ap-days').innerHTML = cons.map((c, i) => {
     const { wd, dm } = dayLabel(c.date, i);
     const ps = periodsOf(c.date, sources, ensAll.perPeriod?.[c.date]);
-    return `<div class="ap-day"><div class="ap-date"><b>${wd}</b><span>${dm}</span></div>${cell(c, ps[1])}${cell(c, ps[2])}</div>`;
+    return `<tr><td class="ap-d"><b>${wd}</b><span>${dm}</span></td>${cell(c, ps[1])}${cell(c, ps[2])}</tr>`;
   }).join('');
-  $('ap-updated').textContent = T('Atualizado às ', 'Aktualisiert um ') + new Date().toLocaleTimeString(LOCALE, { timeZone: LOC.tz, hour: '2-digit', minute: '2-digit' });
+  $('ap-updated').textContent = 'atualizado às ' + new Date().toLocaleTimeString(LOCALE, { timeZone: LOC.tz, hour: '2-digit', minute: '2-digit' });
 }
 
 function renderDays(cons, ensAll, sources) {

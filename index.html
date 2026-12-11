@@ -1472,8 +1472,9 @@ function renderAlpen(cons, ensAll, sources) {
     const ch = x.chance;
     const cls = ch == null ? 'poss' : ch >= 50 ? 'prob' : ch >= 20 ? 'poss' : '';
     const a = periodAmount(c.date, x.p, sources);
-    const mm = ch != null && ch < 20 ? ((a.all ?? 0) < 0.2 ? '0 mm' : '< 1 mm')
-      : a.wet != null ? `${fmt(a.wet, a.wet < 10 ? 1 : 0)} mm` : (a.all ?? 0) >= 0.2 ? '< 1 mm' : '0 mm';
+    // Pop-up scale (user's choice): under 1 mm reads 0 mm, under 5 mm reads "< 5 mm", from 5 mm the amount itself
+    const v = ch != null && ch < 20 ? (a.all ?? 0) : (a.wet ?? a.all ?? 0);
+    const mm = v < 1 ? '0 mm' : v < 5 ? '< 5 mm' : `${fmt(v, v < 10 ? 1 : 0)} mm`;
     const from = `${c.date}T${pad(x.p * 6 - 1)}:00`, to = `${c.date}T${pad(x.p * 6 + 5)}:00`;
     const cv = convectiveRisk(c.date, sources, from > nowKey ? from : nowKey, to);
     return `<td class="ap-c ${cls}" title="${esc(`${PERIOD_NAME[x.p]}: ${ch ?? '–'}% de chance de chuva; se chover, cerca de ${mm}${cv ? '. ' + convTitle(cv) : ''}`)}"><span class="pc">${ch == null ? '–' : ch + '%'}</span><span class="mm">${mm}${cv ? '<span class="cv">⚡</span>' : ''}</span></td>`;

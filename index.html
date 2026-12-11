@@ -265,10 +265,11 @@ footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
 @media (prefers-reduced-motion: no-preference) { .rain .pbar i { transition: all .4s ease; } }
 /* ---------- Alpen Park view (?alpen): compact, for a pop-up on the park's site ----------
    Alpen Park brand guide: colours Sol #FE8616, Violeta #8616FE, Névoa #F4F6F3, Folha #8EFE16, Céu #168EFE,
-   gradient Crepúsculo (Sol + Violeta); type Brother (titles) and Captura Now (text). Brother is served from fonts/
-   (official file supplied by the park, cut down to the Latin characters); Captura Now is named first and Outfit
-   stands in until its file arrives. */
+   gradient Crepúsculo (Sol + Violeta); type Brother (titles) and Captura Now (text), both official files supplied by
+   the park, served from fonts/ cut down to the Latin characters. */
 @font-face { font-family: 'Brother'; src: url('fonts/brother-bold.woff') format('woff'); font-weight: 400 700; font-display: swap; } /* official, supplied by the park (Giemons, 2016) */
+@font-face { font-family: 'CapturaNow'; src: url('fonts/capturanow-regular.woff') format('woff'); font-weight: 400; font-display: swap; } /* official, supplied by the park (Anita Jürgeleit) */
+@font-face { font-family: 'CapturaNow'; src: url('fonts/capturanow-bold.woff') format('woff'); font-weight: 600 700; font-display: swap; }
 .alpen-view { display: none; }
 body.alpen { background: #f4f6f3; margin: 0; }
 body.alpen .wrap { display: none; }
@@ -278,22 +279,22 @@ body.alpen .alpen-view { display: block; }
 .ap-head { background: linear-gradient(120deg, var(--sol), var(--violeta)); color: #fff; padding: 9px 12px 8px; border-radius: 0 0 14px 14px; }
 .ap-head h1 { font: 400 22px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
 .ap-head small { display: block; margin-top: 3px; font-size: 11px; opacity: .95; }
-.ap-table { width: 100%; border-collapse: separate; border-spacing: 0 3px; margin-top: 4px; }
+.ap-table { width: 100%; border-collapse: separate; border-spacing: 0 2px; margin-top: 3px; }
 .ap-table th { font: 700 10.5px 'CapturaNow', 'Outfit', sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding: 2px 0 0; }
 .ap-table th:first-child { text-align: left; padding-left: 8px; }
-.ap-table td { background: #fff; padding: 4px 6px; height: 26px; }
+.ap-table td { background: #fff; padding: 2px 6px; height: 24px; line-height: 1.1; }
 .ap-table td:first-child { border-radius: 8px 0 0 8px; padding-left: 8px; white-space: nowrap; }
 .ap-table td:last-child { border-radius: 0 8px 8px 0; }
 .ap-d b { font: 400 15px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; }
 .ap-d span { font-size: 11px; color: var(--muted); margin-left: 3px; }
 .ap-c { text-align: center; white-space: nowrap; }
-.ap-c .pc { display: inline-block; min-width: 40px; font: 700 13px 'CapturaNow', 'Outfit', sans-serif; padding: 2px 6px; border-radius: 999px; background: #e9fbd6; color: #3d7a00; }
+.ap-c .pc { display: inline-block; min-width: 40px; font: 700 13px/1.15 'CapturaNow', 'Outfit', sans-serif; padding: 2px 6px; border-radius: 999px; background: #e9fbd6; color: #3d7a00; }
 .ap-c.poss .pc { background: #ffe9d4; color: #b35400; }
 .ap-c.prob .pc { background: var(--violeta); color: #fff; }
 .ap-c .mm { display: inline-block; min-width: 40px; font-size: 12px; color: var(--ink); margin-left: 4px; text-align: left; }
 .ap-c .cv { color: #d6336c; font-weight: 700; margin-left: 2px; }
 .ap-c.past { color: #b3adba; font-size: 12px; }
-.ap-foot { margin: 4px 8px 0; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+.ap-foot { margin: 3px 8px 0; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
 .ap-foot a { color: var(--violeta); }
 </style>
 </head>

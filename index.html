@@ -298,7 +298,7 @@ body.alpen .alpen-view { display: block; }
 </head>
 <body>
 <div class="alpen-view" id="alpen-view">
-  <header class="ap-head"><h1>Chuva no Alpen Park</h1><small id="ap-updated">carregando…</small></header>
+  <header class="ap-head"><h1>Tempo no Alpen Park</h1><small id="ap-updated">carregando…</small></header>
   <table class="ap-table"><thead><tr><th></th><th>Manhã</th><th>Tarde</th></tr></thead><tbody id="ap-days"></tbody></table>
   <p class="ap-foot">% = chance de chover no período (manhã 6–12h, tarde 12–18h) · mm = quanto chove, se chover · <span class="cv" style="color:#d6336c">⚡</span> = risco de temporal. <a href="https://rfens1958.github.io/tempo-canela/" target="_blank" rel="noopener">Previsão completa</a></p>
 </div>
@@ -455,7 +455,7 @@ function applyStaticLang() {
   link.href = T('?lang=de', '?lang=pt');
   if (ALPEN) {
     document.body.classList.add('alpen');
-    document.title = 'Chuva no Alpen Park';
+    document.title = 'Tempo no Alpen Park';
   }
   if (!DE) return;
   document.title = 'Wetter in Canela';

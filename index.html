@@ -265,9 +265,10 @@ footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
 @media (prefers-reduced-motion: no-preference) { .rain .pbar i { transition: all .4s ease; } }
 /* ---------- Alpen Park view (?alpen): compact, for a pop-up on the park's site ----------
    Alpen Park brand guide: colours Sol #FE8616, Violeta #8616FE, Névoa #F4F6F3, Folha #8EFE16, Céu #168EFE,
-   gradient Crepúsculo (Sol + Violeta); type Brother (titles) and Captura Now (text). Their font files on
-   alpenpark.com.br carry no cross-site permission (no CORS) and are licensed to the park, so they are named first
-   (used wherever they are installed) and Lilita One and Outfit stand in. */
+   gradient Crepúsculo (Sol + Violeta); type Brother (titles) and Captura Now (text). Brother is served from fonts/
+   (official file supplied by the park, cut down to the Latin characters); Captura Now is named first and Outfit
+   stands in until its file arrives. */
+@font-face { font-family: 'Brother'; src: url('fonts/brother-bold.woff') format('woff'); font-weight: 400 700; font-display: swap; } /* official, supplied by the park (Giemons, 2016) */
 .alpen-view { display: none; }
 body.alpen { background: #f4f6f3; margin: 0; }
 body.alpen .wrap { display: none; }

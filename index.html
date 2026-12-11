@@ -275,34 +275,42 @@ body.alpen { background: #f4f6f3; margin: 0; }
 body.alpen .wrap { display: none; }
 body.alpen .alpen-view { display: block; }
 .alpen-view { --sol: #fe8616; --violeta: #8616fe; --nevoa: #f4f6f3; --folha: #8efe16; --ink: #1f1a29; --muted: #6c6676;
-  font-family: 'CapturaNow', 'Outfit', system-ui, sans-serif; color: var(--ink); width: 100%; max-width: 360px; margin: 0 auto; padding: 0 0 8px; }
-.ap-head { background: linear-gradient(120deg, var(--sol), var(--violeta)); color: #fff; padding: 9px 12px 8px; border-radius: 0 0 14px 14px; }
-.ap-head h1 { font: 400 22px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
-.ap-head small { display: block; margin-top: 3px; font-size: 11px; opacity: .95; }
-.ap-table { width: 100%; border-collapse: separate; border-spacing: 0 2px; margin-top: 3px; }
-.ap-table th { font: 700 10.5px 'CapturaNow', 'Outfit', sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding: 2px 0 0; }
-.ap-table th:first-child { text-align: left; padding-left: 8px; }
-.ap-table td { background: #fff; padding: 2px 6px; height: 24px; line-height: 1.1; }
-.ap-table td:first-child { border-radius: 8px 0 0 8px; padding-left: 8px; white-space: nowrap; }
-.ap-table td:last-child { border-radius: 0 8px 8px 0; }
-.ap-d b { font: 400 15px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; }
-.ap-d span { font-size: 11px; color: var(--muted); margin-left: 3px; }
+  font-family: 'CapturaNow', 'Outfit', system-ui, sans-serif; color: var(--ink); width: 100%; max-width: 600px; margin: 0 auto; padding: 0 0 12px; }
+/* Sized for a block inside a page (the park preferred it to a pop-up); scales down on narrow screens */
+.ap-head { background: linear-gradient(120deg, var(--sol), var(--violeta)); color: #fff; padding: 16px 20px 14px; border-radius: 0 0 20px 20px; }
+.ap-head h1 { font: 400 34px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+.ap-head small { display: block; margin-top: 6px; font-size: 14px; opacity: .95; }
+.ap-table { width: 100%; border-collapse: separate; border-spacing: 0 5px; margin-top: 6px; }
+.ap-table th { font: 700 13px 'CapturaNow', 'Outfit', sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding: 4px 0 0; }
+.ap-table th:first-child { text-align: left; padding-left: 14px; }
+.ap-table td { background: #fff; padding: 6px 10px; height: 40px; line-height: 1.15; }
+.ap-table td:first-child { border-radius: 12px 0 0 12px; padding-left: 14px; white-space: nowrap; }
+.ap-table td:last-child { border-radius: 0 12px 12px 0; }
+.ap-d b { font: 400 22px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; }
+.ap-d span { font-size: 14px; color: var(--muted); margin-left: 6px; }
 .ap-c { text-align: center; white-space: nowrap; }
-.ap-c .pc { display: inline-block; min-width: 40px; font: 700 13px/1.15 'CapturaNow', 'Outfit', sans-serif; padding: 2px 6px; border-radius: 999px; background: #e9fbd6; color: #3d7a00; }
+.ap-c .pc { display: inline-block; min-width: 58px; font: 700 18px/1.2 'CapturaNow', 'Outfit', sans-serif; padding: 3px 10px; border-radius: 999px; background: #e9fbd6; color: #3d7a00; }
 .ap-c.poss .pc { background: #ffe9d4; color: #b35400; }
 .ap-c.prob .pc { background: var(--violeta); color: #fff; }
-.ap-c .mm { display: inline-block; min-width: 40px; font-size: 12px; color: var(--ink); margin-left: 4px; text-align: left; }
-.ap-c .cv { color: #d6336c; font-weight: 700; margin-left: 2px; }
-.ap-c.past { color: #b3adba; font-size: 12px; }
-.ap-foot { margin: 3px 8px 0; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+.ap-c .mm { display: inline-block; min-width: 62px; font-size: 16px; color: var(--ink); margin-left: 8px; text-align: left; }
+.ap-c .cv { color: #d6336c; font-weight: 700; margin-left: 3px; }
+.ap-c.past { color: #b3adba; font-size: 15px; }
+.ap-foot { margin: 6px 14px 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
 .ap-foot a { color: var(--violeta); }
+@media (max-width: 460px) {
+  .ap-head { padding: 12px 14px 10px; } .ap-head h1 { font-size: 26px; } .ap-head small { font-size: 12px; }
+  .ap-table th { font-size: 11px; } .ap-table td { padding: 4px 6px; height: 32px; } .ap-table td:first-child { padding-left: 10px; }
+  .ap-d b { font-size: 17px; } .ap-d span { font-size: 12px; margin-left: 4px; }
+  .ap-c .pc { font-size: 15px; min-width: 46px; padding: 2px 7px; } .ap-c .mm { font-size: 13.5px; min-width: 48px; margin-left: 5px; }
+  .ap-foot { font-size: 11.5px; margin: 4px 10px 0; }
+}
 </style>
 </head>
 <body>
 <div class="alpen-view" id="alpen-view">
   <header class="ap-head"><h1>Tempo no Alpen Park</h1><small id="ap-updated">carregando…</small></header>
   <table class="ap-table"><thead><tr><th></th><th>Manhã</th><th>Tarde</th></tr></thead><tbody id="ap-days"></tbody></table>
-  <p class="ap-foot">% = chance de chover no período (manhã 6–12h, tarde 12–18h)<br>mm = quanto chove, se chover · <span class="cv" style="color:#d6336c">⚡</span> = risco de temporal.</p>
+  <p class="ap-foot">% = chance de <b>não</b> chover no período (manhã 6–12h, tarde 12–18h)<br>mm = quanto chove, se chover · <span class="cv" style="color:#d6336c">⚡</span> = risco de temporal.</p>
 </div>
 <div class="wrap">
 
@@ -1479,7 +1487,10 @@ function renderAlpen(cons, ensAll, sources) {
     const mm = v < 1 ? '0 mm' : v < 5 ? '< 5 mm' : `${fmt(v, v < 10 ? 1 : 0)} mm`;
     const from = `${c.date}T${pad(x.p * 6 - 1)}:00`, to = `${c.date}T${pad(x.p * 6 + 5)}:00`;
     const cv = convectiveRisk(c.date, sources, from > nowKey ? from : nowKey, to);
-    return `<td class="ap-c ${cls}" title="${esc(`${PERIOD_NAME[x.p]}: ${ch ?? '–'}% de chance de chuva; se chover, cerca de ${mm}${cv ? '. ' + convTitle(cv) : ''}`)}"><span class="pc">${ch == null ? '–' : ch + '%'}</span><span class="mm">${mm}${cv ? '<span class="cv">⚡</span>' : ''}</span></td>`;
+    // The park asked for the chance of NOT raining (100 − the rain chance shown on the full page); colours keep their
+    // meaning: green = dry likely, orange = uncertain, violet = rain likely
+    const dry = ch == null ? null : 100 - ch;
+    return `<td class="ap-c ${cls}" title="${esc(`${PERIOD_NAME[x.p]}: ${dry ?? '–'}% de chance de não chover; se chover, cerca de ${mm}${cv ? '. ' + convTitle(cv) : ''}`)}"><span class="pc">${dry == null ? '–' : dry + '%'}</span><span class="mm">${mm}${cv ? '<span class="cv">⚡</span>' : ''}</span></td>`;
   };
   $('ap-days').innerHTML = cons.map((c, i) => {
     const { wd, dm } = dayLabel(c.date, i);

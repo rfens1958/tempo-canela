@@ -279,8 +279,9 @@ body.alpen .alpen-view { display: block; }
 /* Sized for a block inside a page (the park preferred it to a pop-up); scales down on narrow screens */
 .ap-head { background: linear-gradient(120deg, var(--sol), var(--violeta)); color: #fff; padding: 16px 20px 14px; border-radius: 0 0 20px 20px; }
 .ap-head h1 { font: 400 34px/1 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
-.ap-head .ap-what { margin: 6px 0 0; font: 400 24px/1.05 'Brother', 'Lilita One', sans-serif; text-transform: uppercase; letter-spacing: .01em; color: #fff; }
-.ap-head .ap-what b { font-weight: inherit; color: #fff1a8; }
+.ap-head .ap-what { margin: 8px 0 0; font: 700 21px/1.2 'CapturaNow', 'Outfit', sans-serif; color: #fff; }
+/* "não" in Violeta; on the Sol→Violeta gradient it sits on a white chip so it stays readable */
+.ap-head .ap-what b { font-weight: 700; color: var(--violeta); background: #fff; border-radius: 6px; padding: 0 6px; }
 .ap-table { width: 100%; border-collapse: separate; border-spacing: 0 5px; margin-top: 6px; }
 .ap-table th { font: 700 13px 'CapturaNow', 'Outfit', sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding: 4px 0 0; }
 .ap-table th:first-child { text-align: left; padding-left: 14px; }
@@ -298,7 +299,7 @@ body.alpen .alpen-view { display: block; }
 .ap-foot { margin: 6px 14px 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
 .ap-foot a { color: var(--violeta); }
 @media (max-width: 460px) {
-  .ap-head { padding: 12px 14px 10px; } .ap-head h1 { font-size: 26px; } .ap-head .ap-what { font-size: 19px; }
+  .ap-head { padding: 12px 14px 10px; } .ap-head h1 { font-size: 26px; } .ap-head .ap-what { font-size: 17px; }
   .ap-table th { font-size: 11px; } .ap-table td { padding: 4px 6px; height: 32px; } .ap-table td:first-child { padding-left: 10px; }
   .ap-d b { font-size: 17px; } .ap-d span { font-size: 12px; margin-left: 4px; }
   .ap-c .pc { font-size: 15px; min-width: 46px; padding: 2px 7px; } .ap-c .mm { font-size: 13.5px; min-width: 48px; margin-left: 5px; }

@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Alpen Park · Chuva</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>location.replace('./?alpen' + (location.search ? '&' + location.search.slice(1) : ''));</script>
-</head><body style="font-family:sans-serif;background:#f4effc"><p><a href="./?alpen">Alpen Park · Chuva</a></p></body></html>
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- Short link for the Alpen Park pop-up. The page itself is the main page with ?alpen; a time stamp on the
+     address makes the browser fetch the current version instead of an older copy kept in its cache. -->
+<script>location.replace('./?alpen&t=' + Date.now() + (location.search ? '&' + location.search.slice(1) : ''));</script>
+</head><body style="font-family:sans-serif;background:#f4f6f3"><p><a href="./?alpen">Chuva em Canela</a></p></body></html>

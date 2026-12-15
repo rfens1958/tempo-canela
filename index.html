@@ -271,6 +271,12 @@ footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
 @font-face { font-family: 'CapturaNow'; src: url('fonts/capturanow-regular.woff') format('woff'); font-weight: 400; font-display: swap; } /* official, supplied by the park (Anita Jürgeleit) */
 @font-face { font-family: 'CapturaNow'; src: url('fonts/capturanow-bold.woff') format('woff'); font-weight: 600 700; font-display: swap; }
 .alpen-view { display: none; }
+/* Other places (?local=): same layout, sea colours and the page's own Archivo instead of the park's licensed fonts */
+body.alpen.place { background: #eef6f8; }
+body.alpen.place .alpen-view { --sol: #0e9bb4; --violeta: #1d3f8f; font-family: 'Archivo', system-ui, sans-serif; }
+body.alpen.place .ap-head h1, body.alpen.place .ap-d b { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 80%; }
+body.alpen.place .ap-head .ap-what, body.alpen.place .ap-c .pc, body.alpen.place .ap-table th { font-family: 'Archivo', sans-serif; }
+body.alpen.place .ap-head .ap-what b { color: #ffe08a; }
 body.alpen { background: #f4f6f3; margin: 0; }
 body.alpen .wrap { display: none; }
 body.alpen .alpen-view { display: block; }
@@ -447,7 +453,7 @@ body.alpen .alpen-view { display: block; }
 // Portuguese by default; German with ?lang=de (or a German browser without ?lang). Every visible text is
 // written as T('português', 'Deutsch'); static HTML carries its German in data-de / data-de-html attributes.
 const LANG = (() => {
-  if (new URLSearchParams(location.search).has('alpen')) return 'pt'; // the Alpen Park view is Portuguese only
+  if (new URLSearchParams(location.search).has('alpen') || new URLSearchParams(location.search).has('local')) return 'pt'; // the compact views are Portuguese only
   const q = new URLSearchParams(location.search).get('lang');
   if (q) return q === 'de' ? 'de' : 'pt';
   return (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'pt';
@@ -457,6 +463,14 @@ const T = (pt, de) => (DE ? de : pt);
 const LOCALE = T('pt-BR', 'de-AT');
 // Alpen Park view (?alpen): only the 10 days, rain in the morning and afternoon (same numbers as the full page)
 const ALPEN = new URLSearchParams(location.search).has('alpen');
+// Other places (?local=...): the same compact view for another spot. The Canela-only parts stay out: the camera,
+// Wetteronline / Clima & Radar (their Canela pages) and the self-check's corrections, which were learned at the Canela
+// station and do not hold on the coast.
+const PLACES = {
+  ibiraquera: { lat: -28.1551, lon: -48.6573, alt: 6, title: 'Tempo na Barra de Ibiraquera' }, // Imbituba, SC
+};
+const PLACE = PLACES[new URLSearchParams(location.search).get('local')] || null;
+const COMPACT = ALPEN || !!PLACE;
 const hourLabel = (h) => T(`${h}h`, `${h} Uhr`); // an hour of the day, e.g. 15h / 15 Uhr
 
 function applyStaticLang() {
@@ -464,9 +478,14 @@ function applyStaticLang() {
   const link = document.getElementById('lang-link');
   link.textContent = T('Deutsch', 'Português');
   link.href = T('?lang=de', '?lang=pt');
-  if (ALPEN) {
+  if (COMPACT) {
     document.body.classList.add('alpen');
     document.title = 'Tempo no Alpen Park';
+    if (PLACE) {
+      document.body.classList.add('place');
+      document.title = PLACE.title;
+      document.querySelector('.ap-head h1').textContent = PLACE.title;
+    }
   }
   if (!DE) return;
   document.title = 'Wetter in Canela';
@@ -478,7 +497,7 @@ function applyStaticLang() {
   document.querySelectorAll('[data-de-href]').forEach((el) => { el.href = el.dataset.deHref; });
 }
 
-const LOC = { lat: -29.3656, lon: -50.8158, alt: 837, tz: 'America/Sao_Paulo' };
+const LOC = PLACE ? { lat: PLACE.lat, lon: PLACE.lon, alt: PLACE.alt, tz: 'America/Sao_Paulo' } : { lat: -29.3656, lon: -50.8158, alt: 837, tz: 'America/Sao_Paulo' };
 const DAYS = 10;
 const OM_MODELS = [
   { id: 'ecmwf_ifs025', name: 'ECMWF IFS', org: T('Centro Europeu', 'EZMW') },
@@ -1607,11 +1626,12 @@ async function loadAll() {
   const st = {}; renderStatus(st);
   const track = (k, p) => p.then((v) => { st[k] = 'ok'; renderStatus(st); return v; }, (e) => { st[k] = e.name === 'AbortError' ? T('tempo esgotado', 'Zeitüberschreitung') : e.message; renderStatus(st); return null; });
   // The camera assessment can take several seconds, so it renders on its own without holding up the forecast
-  if (!ALPEN) track('cam', loadCamera()).then(renderCamera); // the Alpen view shows no camera: no paid analysis
+  if (!COMPACT) track('cam', loadCamera()).then(renderCamera); // the compact views show no camera: no paid analysis
   const [om, cur, ens, metno, wttr, wo, clima, stats] = await Promise.all([
     track('om', loadOpenMeteoModels()), track('om', loadOpenMeteoNow()).catch(() => null), track('ens', loadEnsemble()),
-    track('metno', loadMetNo()), track('wttr', loadWttr()), track('wo', loadWetteronline()), track('clima', loadClimaRadar()),
-    fetchWithTimeout(CAM_WORKER + 'stats', 15000).catch(() => null),
+    track('metno', loadMetNo()), track('wttr', loadWttr()),
+    PLACE ? null : track('wo', loadWetteronline()), PLACE ? null : track('clima', loadClimaRadar()), // Canela pages
+    PLACE ? null : fetchWithTimeout(CAM_WORKER + 'stats', 15000).catch(() => null), // corrections learned in Canela
   ]);
   lastStats = stats;
   renderChangeNotice();
@@ -1627,7 +1647,7 @@ async function loadAll() {
   if (sources.length) {
     const cons = consensus(sources, dates, ens || {});
     renderDays(cons, ens || {}, sources);
-    if (ALPEN) renderAlpen(cons, ens || {}, sources);
+    if (COMPACT) renderAlpen(cons, ens || {}, sources);
     renderTable(sources, cons, dates);
     renderCharts(sources);
     lastSources = sources;

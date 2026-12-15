@@ -152,6 +152,19 @@ section { min-width: 0; }
 .pd svg { width: 20px; height: 20px; color: var(--accent); }
 .pd .pc { font: 600 11px var(--f-data); color: var(--rain); }
 .day:last-child { border-bottom: 0; }
+/* Sunshine colour of each day: a stripe on the left, a soft glow and the sun-hours pill */
+.day { border-left: 6px solid transparent; padding-left: 10px; }
+.day.sun-hi { border-left-color: #f2b705; background: linear-gradient(90deg, rgba(242, 183, 5, .16), transparent 42%); }
+.day.sun-mid { border-left-color: #f5d97a; background: linear-gradient(90deg, rgba(245, 217, 122, .14), transparent 32%); }
+.day.sun-lo { border-left-color: #b9c4c8; }
+.temps .sun { padding: 1px 8px; border-radius: 999px; width: max-content; }
+.day.sun-hi .temps .sun { background: #ffe8a3; color: #6f4600; }
+.day.sun-mid .temps .sun { background: #fff4d2; color: #85570a; }
+.day.sun-lo .temps .sun { background: var(--surface-2); color: var(--muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .day.sun-hi .temps .sun { background: #4a3a06; color: #ffd75e; }
+  :root:not([data-theme="light"]) .day.sun-mid .temps .sun { background: #3a3218; color: #f2d28a; } }
+:root[data-theme="dark"] .day.sun-hi .temps .sun { background: #4a3a06; color: #ffd75e; }
+:root[data-theme="dark"] .day.sun-mid .temps .sun { background: #3a3218; color: #f2d28a; }
 .day .when b { display: block; font-weight: 700; }
 .day .when span { color: var(--muted); font-size: 12.5px; }
 .day svg.ic { width: 30px; height: 30px; color: var(--accent); }
@@ -361,7 +374,7 @@ body.alpen .alpen-view { display: block; }
 
 <section>
   <h2 data-de="Nächste 10 Tage: Konsens">Próximos 10 dias: consenso</h2>
-  <p class="sub" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: zwischen 6 und 18 Uhr aus der Bewölkung der Modelle geschätzt, abzüglich der Zeiträume mit wahrscheinlichem Regen. Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas entre 6h e 18h pela nebulosidade dos modelos, descontando os períodos em que a chuva é provável. A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
+  <p class="sub" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: zwischen 6 und 18 Uhr aus der Bewölkung der Modelle geschätzt, abzüglich der Zeiträume mit wahrscheinlichem Regen. Farbe jedes Tages nach erwarteter Sonne: kräftiges Gelb ab 9 Std.; helles Gelb 4,5 bis 9 Std.; grau unter 4,5 Std. (heute im Verhältnis zu den verbleibenden hellen Stunden). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas entre 6h e 18h pela nebulosidade dos modelos, descontando os períodos em que a chuva é provável. Cor de cada dia pelo sol esperado: amarelo forte, 9 h ou mais; amarelo claro, de 4,5 a 9 h; cinza, menos de 4,5 h (hoje, em proporção às horas de luz que faltam). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
   <div class="days" id="days"></div>
 </section>
 
@@ -1518,6 +1531,20 @@ function renderAlpen(cons, ensAll, sources) {
   }).join('');
 }
 
+// Colour of a day by the sunshine expected: same lines as the sky words (9 h or more "Sol", 4.5 h or more "Sol entre
+// nuvens", less "Nublado"); today, as a share of the daylight hours still ahead
+function sunClass(c) {
+  if (c.sun == null) return '';
+  let share = c.sun / 13;
+  if (c.rest) {
+    const h = +localHourKey(new Date()).slice(11, 13);
+    const left = Math.max(0, 18 - Math.max(h, 5)); // daylight hours ahead, as sunHours() counts them
+    if (left < 2) return ''; // too little day left to colour
+    share = c.sun / left;
+  }
+  return share >= 9 / 13 ? 'sun-hi' : share >= 4.5 / 13 ? 'sun-mid' : 'sun-lo';
+}
+
 function renderDays(cons, ensAll, sources) {
   const ens = ensAll.perDay || {};
   $('days').innerHTML = cons.map((c, i) => {
@@ -1533,7 +1560,7 @@ function renderDays(cons, ensAll, sources) {
       : split >= 80 ? `<span class="pill high">${T('chuva: acordo alto', 'Regen: hohe Einigkeit')}</span>`
       : split >= 65 ? `<span class="pill mid">${T('chuva: acordo médio', 'Regen: mittlere Einigkeit')}</span>`
       : `<span class="pill low">${T('chuva: incerta', 'Regen: unsicher')}</span>`;
-    return `<div class="day">
+    return `<div class="day ${sunClass(c)}">
       <div class="when"><b>${wd}</b><span class="num">${dm}</span></div>
       ${icon(c.cat)}
       <div class="cond">${esc(c.text)}<small>${c.rest ? T('daqui até o fim do dia', 'ab jetzt bis Tagesende') : `${c.n} ${T('fontes', 'Quellen')}`}</small></div>

@@ -154,11 +154,11 @@ section { min-width: 0; }
 .day:last-child { border-bottom: 0; }
 /* Sunshine of the morning and afternoon: strong yellow 9 h-a-day pace or more (69 % of the hours sunny), light yellow
    from 35 %; same lines as the day's "Sol" / "Sol entre nuvens". A period likely to rain keeps its blue. */
-.pd.sun-hi { background: #ffe39a; }
-.pd.sun-mid { background: #fff3cc; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pd.sun-hi { background: #5a4508; } :root:not([data-theme="light"]) .pd.sun-mid { background: #3a3218; } }
-:root[data-theme="dark"] .pd.sun-hi { background: #5a4508; }
-:root[data-theme="dark"] .pd.sun-mid { background: #3a3218; }
+.pd.sun-hi, .ol-h.sun-hi { background: #ffe39a; }
+.pd.sun-mid, .ol-h.sun-mid { background: #fff3cc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.pd, .ol-h).sun-hi { background: #5a4508; } :root:not([data-theme="light"]) :is(.pd, .ol-h).sun-mid { background: #3a3218; } }
+:root[data-theme="dark"] :is(.pd, .ol-h).sun-hi { background: #5a4508; }
+:root[data-theme="dark"] :is(.pd, .ol-h).sun-mid { background: #3a3218; }
 .day .when b { display: block; font-weight: 700; }
 .day .when span { color: var(--muted); font-size: 12.5px; }
 .day svg.ic { width: 30px; height: 30px; color: var(--accent); }
@@ -1069,14 +1069,29 @@ function renderOutlook() {
   $('verdict').className = `verdict ${verdict.lvl}`;
   $('verdict').innerHTML = `${icon(verdict.cat, '')}<div><b>${esc(verdict.title)}</b><span>${esc(verdict.sub)}</span></div>`;
 
-  // Rain icon only where rain is likely; otherwise the sky from the best-match model
+  // Sun in each daylight hour, counted like the 10 days' periods: models' median clear sky (an hour a model rains
+  // counting little), x the learned sun factor, less 0.8 x the hour's rain chance. Daylight from today's sunrise/sunset.
+  const tod = (iso) => (iso ? iso.slice(11, 16) : null);
+  const rise = tod(lastCur.sunrise), set = tod(lastCur.sunset);
+  const sunOf = (x) => {
+    const t = x.key.slice(11, 16);
+    if (!rise || !set || t <= rise || t > set) return null; // night (the hour's value is at its end)
+    const clear = median(models.map((s) => s.hourly[x.key]).filter((h) => h?.c != null).map((h) => (1 - h.c / 100) * ((h.p ?? 0) >= 0.5 ? 0.3 : 1)));
+    return clear == null ? null : Math.min(1, clear * (learning()?.sunFactor ?? 1)) * (1 - 0.8 * x.chance / 100);
+  };
+  hr.forEach((x) => { x.sun = sunOf(x); });
+  const sunCls = (x) => (x.sun == null ? '' : x.sun >= 9 / 13 ? ' sun-hi' : x.sun >= 4.5 / 13 ? ' sun-mid' : '');
+  // Rain icon only where rain is likely; by day the sky follows the same sunshine as the tile's colour, by night the
+  // best-match model's clouds
   const hourCat = (x) => wetHour(x) ? (x.code >= 95 ? 'storm' : [80, 81, 82].includes(x.code) ? 'showers' : 'rain')
-    : foggy(x) ? 'fog' : x.cloud < 25 ? 'sun' : x.cloud < 70 ? 'partly' : 'cloud';
+    : foggy(x) ? 'fog'
+    : x.sun != null ? (x.sun >= 9 / 13 ? 'sun' : x.sun >= 4.5 / 13 ? 'partly' : 'cloud')
+    : x.cloud < 25 ? 'sun' : x.cloud < 70 ? 'partly' : 'cloud';
   const tileTitle = (x) => T(
-    `${x.chance}% de chance de chuva${x.ens ? ` (${x.ens.wet} de ${x.ens.total} cenários)` : ''}${x.n ? `; chuva em ${x.wet} de ${x.n} modelos` : ''}${x.adj ? '; ajustado pela observação' : ''}`,
-    `${x.chance} % Regenwahrscheinlichkeit${x.ens ? ` (${x.ens.wet} von ${x.ens.total} Szenarien)` : ''}${x.n ? `; Regen in ${x.wet} von ${x.n} Modellen` : ''}${x.adj ? '; durch Beobachtung angepasst' : ''}`);
+    `${x.chance}% de chance de chuva${x.ens ? ` (${x.ens.wet} de ${x.ens.total} cenários)` : ''}${x.n ? `; chuva em ${x.wet} de ${x.n} modelos` : ''}${x.adj ? '; ajustado pela observação' : ''}${x.sun != null ? `; ~${Math.round(x.sun * 60)} min de sol` : ''}`,
+    `${x.chance} % Regenwahrscheinlichkeit${x.ens ? ` (${x.ens.wet} von ${x.ens.total} Szenarien)` : ''}${x.n ? `; Regen in ${x.wet} von ${x.n} Modellen` : ''}${x.adj ? '; durch Beobachtung angepasst' : ''}${x.sun != null ? `; ~${Math.round(x.sun * 60)} Min. Sonne` : ''}`);
   const strip = hr.map((x) => `
-    <div class="ol-h${wetHour(x) ? ' wet' : ''}" title="${esc(tileTitle(x))}">
+    <div class="ol-h${wetHour(x) ? ' wet' : sunCls(x)}" title="${esc(tileTitle(x))}">
       <span class="hh">${x.next && x.key.endsWith('T00:00') ? T('amanhã', 'morgen') : x.h}</span>${icon(hourCat(x), '')}
       <span class="t">${fmt(x.t)}°</span>
       <span class="pb"><i style="width:${x.chance}%"></i></span>

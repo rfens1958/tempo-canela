@@ -351,11 +351,11 @@ body.alpen .alpen-view { display: block; }
   <div class="now">
     <div class="now-main" id="now-main"></div>
     <figure class="cam" id="cam">
-      <a href="https://camerasdaserra.com.br/cameras/130" target="_blank" rel="noopener" title="Abrir a câmera ao vivo" data-de-title="Live-Kamera öffnen">
-        <img id="cam-img" alt="Foto mais recente da câmera do Parque Mundo a Vapor, em Canela" data-de-alt="Neuestes Foto der Kamera im Parque Mundo a Vapor, Canela" width="1920" height="1080">
+      <a href="https://camerasdaserra.com.br/cameras/101" target="_blank" rel="noopener" title="Abrir a câmera ao vivo" data-de-title="Live-Kamera öffnen">
+        <img id="cam-img" alt="Foto mais recente da câmera da Catedral de Pedra, em Canela" data-de-alt="Neuestes Foto der Kamera an der Catedral de Pedra, Canela" width="640" height="360">
       </a>
       <figcaption>
-        <div class="cam-head"><span class="eyebrow" data-de="Kamera · Parque Mundo a Vapor">Câmera · Parque Mundo a Vapor</span><a href="https://camerasdaserra.com.br/cameras/130" target="_blank" rel="noopener" data-de="Live ↗">Ao vivo ↗</a></div>
+        <div class="cam-head"><span class="eyebrow" data-de="Kamera · Catedral de Pedra">Câmera · Catedral de Pedra</span><a href="https://camerasdaserra.com.br/cameras/101" target="_blank" rel="noopener" data-de="Live ↗">Ao vivo ↗</a></div>
         <div class="cam-time" id="cam-time"></div>
       </figcaption>
     </figure>
@@ -814,7 +814,7 @@ function textToCat(t) {
 // ---------- câmera ----------
 // Photo and assessment both come from our Cloudflare Worker (avaliador-camera/), which keeps the
 // last evaluated photo and renews it at most once an hour. The live camera image is only a fallback.
-const CAM_IMG = 'https://files.rbt.psi.br/images/camerasdaserra/snapshots/6a875242028a1003e435c252/thumbnail.jpg';
+const CAM_IMG = 'https://files.rbt.psi.br/images/camerasdaserra/snapshots/69273c83006be103e4cd49cd/thumbnail.jpg';
 const CAM_WORKER = 'https://tempo-canela-camera.tempo-canela-camera.workers.dev/';
 
 let lastCam = null;
@@ -875,8 +875,8 @@ function applyCameraToNow() {
   $('now-vis').innerHTML = `${MINI.eye}${esc(camWord(c.visibility))}`;
   $('now-vis').hidden = c.visibility === 'boa';
   $('now-src').textContent = T(
-    `Condição observada na câmera do Mundo a Vapor às ${camHm(c.image_time)}; números do Open-Meteo (modelo previa: ${$('now-cond').dataset.model}).`,
-    `Zustand laut Kamera Mundo a Vapor um ${camHm(c.image_time)}; Messwerte von Open-Meteo (Modell erwartete: ${$('now-cond').dataset.model}).`);
+    `Condição observada na câmera da Catedral de Pedra às ${camHm(c.image_time)}; números do Open-Meteo (modelo previa: ${$('now-cond').dataset.model}).`,
+    `Zustand laut Kamera Catedral de Pedra um ${camHm(c.image_time)}; Messwerte von Open-Meteo (Modell erwartete: ${$('now-cond').dataset.model}).`);
 }
 
 // ---------- próximas horas ----------

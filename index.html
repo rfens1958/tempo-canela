@@ -859,7 +859,9 @@ const camFresh = (c) => c && c.summary && (Date.now() - new Date(c.image_time).g
 function renderCamera(c) {
   lastCam = c;
   if (c?.image_time) $('cam-img').src = CAM_WORKER + 'foto?v=' + encodeURIComponent(c.image_time);
-  $('cam-time').textContent = c?.image_time ? `${T('Foto das', 'Foto von')} ${camHm(c.image_time)}` : '';
+  // A camera that stopped posting is said so, instead of showing an old photo as if it were now
+  const frozen = c?.image_time && Date.now() - new Date(c.image_time).getTime() > 90 * 60e3;
+  $('cam-time').textContent = c?.image_time ? `${T('Foto das', 'Foto von')} ${camHm(c.image_time)}${frozen ? T(' · câmera sem imagem nova', ' · Kamera ohne neues Bild') : ''}` : '';
   applyCameraToNow();
   renderOutlook();
 }
@@ -939,7 +941,9 @@ function renderOutlook() {
 
   // Radar + satellite nowcast (same hourly analysis as the camera): observation-based, so it may raise or
   // lower the next 3 hours on its own, without needing the models to agree
-  const nc = cam && cam.rain_next_3h ? cam : null;
+  // The radar/satellite nowcast is judged by when it was made, not by the photo's age: a frozen camera must not
+  // throw away a current radar reading
+  const nc = lastCam?.rain_next_3h && lastCam.analyzed_at && Date.now() - Date.parse(lastCam.analyzed_at) < 2.5 * 3600e3 ? lastCam : null;
   let radarStart = null;
   if (nc && ['provável', 'muito provável'].includes(nc.rain_next_3h) && nc.rain_eta_hours >= 0) {
     const floor = nc.rain_next_3h === 'muito provável' ? 80 : 60;

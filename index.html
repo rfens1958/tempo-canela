@@ -351,11 +351,11 @@ body.alpen .alpen-view { display: block; }
   <div class="now">
     <div class="now-main" id="now-main"></div>
     <figure class="cam" id="cam">
-      <a href="https://camerasdaserra.com.br/cameras/101" target="_blank" rel="noopener" title="Abrir a câmera ao vivo" data-de-title="Live-Kamera öffnen">
-        <img id="cam-img" alt="Foto mais recente da câmera da Catedral de Pedra, em Canela" data-de-alt="Neuestes Foto der Kamera an der Catedral de Pedra, Canela" width="640" height="360">
+      <a href="https://camerasdaserra.com.br/cameras/152" target="_blank" rel="noopener" title="Abrir a câmera ao vivo" data-de-title="Live-Kamera öffnen">
+        <img id="cam-img" alt="Foto mais recente da câmera do Mirante do Alpen Park, em Canela, voltada para leste" data-de-alt="Neuestes Foto der Kamera am Aussichtspunkt des Alpen Park, Canela, Blick nach Osten" width="640" height="360">
       </a>
       <figcaption>
-        <div class="cam-head"><span class="eyebrow" data-de="Kamera · Catedral de Pedra">Câmera · Catedral de Pedra</span><a href="https://camerasdaserra.com.br/cameras/101" target="_blank" rel="noopener" data-de="Live ↗">Ao vivo ↗</a></div>
+        <div class="cam-head"><span class="eyebrow" data-de="Kamera · Alpen Park, Aussichtspunkt">Câmera · Alpen Park, Mirante</span><a href="https://camerasdaserra.com.br/cameras/152" target="_blank" rel="noopener" data-de="Live ↗">Ao vivo ↗</a></div>
         <div class="cam-time" id="cam-time"></div>
       </figcaption>
     </figure>
@@ -839,7 +839,7 @@ function textToCat(t) {
 // ---------- câmera ----------
 // Photo and assessment both come from our Cloudflare Worker (avaliador-camera/), which keeps the
 // last evaluated photo and renews it at most once an hour. The live camera image is only a fallback.
-const CAM_IMG = 'https://files.rbt.psi.br/images/camerasdaserra/snapshots/69273c83006be103e4cd49cd/thumbnail.jpg';
+const CAM_IMG = 'https://files.rbt.psi.br/images/camerasdaserra/snapshots/6b2a92ec0060c503e4054038/thumbnail.jpg';
 const CAM_WORKER = 'https://tempo-canela-camera.tempo-canela-camera.workers.dev/';
 
 let lastCam = null;
@@ -883,10 +883,12 @@ const camFresh = (c) => c && c.summary && (Date.now() - new Date(c.image_time).g
 
 function renderCamera(c) {
   lastCam = c;
-  if (c?.image_time) $('cam-img').src = CAM_WORKER + 'foto?v=' + encodeURIComponent(c.image_time);
+  // The analysis uses three cameras; only the Mirante photo is shown, and it has its own time
+  const shot = c?.photo_time;
+  if (shot) $('cam-img').src = CAM_WORKER + 'foto?v=' + encodeURIComponent(shot);
   // A camera that stopped posting is said so, instead of showing an old photo as if it were now
-  const frozen = c?.image_time && Date.now() - new Date(c.image_time).getTime() > 90 * 60e3;
-  $('cam-time').textContent = c?.image_time ? `${T('Foto das', 'Foto von')} ${camHm(c.image_time)}${frozen ? T(' · câmera sem imagem nova', ' · Kamera ohne neues Bild') : ''}` : '';
+  const frozen = shot && Date.now() - new Date(shot).getTime() > 90 * 60e3;
+  $('cam-time').textContent = shot ? `${T('Foto das', 'Foto von')} ${camHm(shot)}${frozen ? T(' · câmera sem imagem nova', ' · Kamera ohne neues Bild') : ''}` : '';
   applyCameraToNow();
   renderOutlook();
 }
@@ -900,8 +902,8 @@ function applyCameraToNow() {
   $('now-vis').innerHTML = `${MINI.eye}${esc(camWord(c.visibility))}`;
   $('now-vis').hidden = c.visibility === 'boa';
   $('now-src').textContent = T(
-    `Condição observada na câmera da Catedral de Pedra às ${camHm(c.image_time)}; números do Open-Meteo (modelo previa: ${$('now-cond').dataset.model}).`,
-    `Zustand laut Kamera Catedral de Pedra um ${camHm(c.image_time)}; Messwerte von Open-Meteo (Modell erwartete: ${$('now-cond').dataset.model}).`);
+    `Condição observada nas câmeras da Catedral e do Alpen Park às ${camHm(c.image_time)}; números do Open-Meteo (modelo previa: ${$('now-cond').dataset.model}).`,
+    `Zustand laut den Kameras Catedral und Alpen Park um ${camHm(c.image_time)}; Messwerte von Open-Meteo (Modell erwartete: ${$('now-cond').dataset.model}).`);
 }
 
 // ---------- próximas horas ----------

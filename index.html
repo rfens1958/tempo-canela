@@ -284,6 +284,17 @@ body.alpen.place .alpen-view { --sol: #0e9bb4; --violeta: #1d3f8f; font-family: 
 body.alpen.place .ap-head h1, body.alpen.place .ap-d b { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 80%; }
 body.alpen.place .ap-head .ap-what, body.alpen.place .ap-c .pc, body.alpen.place .ap-table th { font-family: 'Archivo', sans-serif; }
 body.alpen.place .ap-head .ap-what b { color: #ffe08a; }
+/* Wet'n Wild (?local=wetnwild): the blues and green of wetnwild.com.br, its open fonts, and a header curved like the site's */
+body.alpen.place.wet { background: #e8f4fc; }
+body.alpen.place.wet .alpen-view { --sol: #0074d0; --violeta: #00467f; --ink: #12315c; --muted: #4d6785; font-family: 'Varela Round', system-ui, sans-serif; }
+body.alpen.place.wet .ap-head { background: linear-gradient(180deg, #00467f 0%, #0074d0 100%); text-align: center; padding-bottom: 22px; border-radius: 0 0 50% 50% / 0 0 26px 26px; }
+body.alpen.place.wet .ap-head h1, body.alpen.place.wet .ap-d b { font-family: 'Amaranth', sans-serif; font-weight: 700; font-stretch: normal; text-transform: none; }
+body.alpen.place.wet .ap-head .ap-what, body.alpen.place.wet .ap-table th { font-family: 'Varela Round', sans-serif; }
+body.alpen.place.wet .ap-c .pc { font-family: 'Amaranth', sans-serif; background: #d8f5e0; color: #14682f; }
+body.alpen.place.wet .ap-c.poss .pc { background: #ffe6c2; color: #8f4700; }
+body.alpen.place.wet .ap-head .ap-what b { color: #66ffff; }
+body.alpen.place.wet .ap-d b { color: #00467f; text-transform: capitalize; }
+body.alpen.place.wet .ap-table th { background: transparent; border: 0; }
 body.alpen { background: #f4f6f3; margin: 0; }
 body.alpen .wrap { display: none; }
 body.alpen .alpen-view { display: block; }
@@ -472,9 +483,11 @@ const LOCALE = T('pt-BR', 'de-AT');
 const ALPEN = new URLSearchParams(location.search).has('alpen');
 // Other places (?local=...): the same compact view for another spot. The Canela-only parts stay out: the camera,
 // Wetteronline / Clima & Radar (their Canela pages) and the self-check's corrections, which were learned at the Canela
-// station and do not hold on the coast.
+// station and do not hold elsewhere.
 const PLACES = {
   ibiraquera: { lat: -28.1551, lon: -48.6573, alt: 6, title: 'Tempo na Barra de Ibiraquera' }, // Imbituba, SC
+  wetnwild: { lat: -23.1019, lon: -47.0093, alt: 674, title: 'Tempo no Wet’n Wild', theme: 'wet', // Rod. dos Bandeirantes km 72, Itupeva/Vinhedo, SP
+    fonts: 'https://fonts.googleapis.com/css2?family=Amaranth:wght@700&family=Varela+Round&display=swap' },
 };
 const PLACE = PLACES[new URLSearchParams(location.search).get('local')] || null;
 const COMPACT = ALPEN || !!PLACE;
@@ -490,6 +503,8 @@ function applyStaticLang() {
     document.title = 'Tempo no Alpen Park';
     if (PLACE) {
       document.body.classList.add('place');
+      if (PLACE.theme) document.body.classList.add(PLACE.theme);
+      if (PLACE.fonts) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: PLACE.fonts }));
       document.title = PLACE.title;
       document.querySelector('.ap-head h1').textContent = PLACE.title;
     }
@@ -1556,7 +1571,7 @@ function convectiveRisk(date, sources, fromKey = localHourKey(new Date()), toKey
   }
   return n ? { n, max, hour: +at.slice(11, 13) } : null;
 }
-const convTitle = (cv) => T(`${cv.n} ${cv.n === 1 ? 'modelo prevê' : 'modelos preveem'} ${CONV_MM} mm ou mais numa só hora (até ${fmt(cv.max)} mm, por volta das ${cv.hour}h): risco de aguaceiro convectivo, com hora e lugar incertos. Nos 6 meses conferidos com a estação de Canela, este sinal avisou 5 de 6 aguaceiros.`,
+const convTitle = (cv) => T(`${cv.n} ${cv.n === 1 ? 'modelo prevê' : 'modelos preveem'} ${CONV_MM} mm ou mais numa só hora (até ${fmt(cv.max)} mm, por volta das ${cv.hour}h): risco de aguaceiro convectivo, com hora e lugar incertos.${PLACE ? '' : ' Nos 6 meses conferidos com a estação de Canela, este sinal avisou 5 de 6 aguaceiros.'}`,
   `${cv.n} ${cv.n === 1 ? 'Modell erwartet' : 'Modelle erwarten'} ${CONV_MM} L/qm oder mehr in einer Stunde (bis ${fmt(cv.max)} L/qm, gegen ${cv.hour} Uhr): Gefahr eines konvektiven Starkregens, Zeit und Ort unsicher. In 6 Monaten an der Station Canela erkannte dieses Signal 5 von 6 Starkregen.`);
 
 // Alpen Park view (compact pop-up): each day's morning (6–12h) and afternoon (12–18h) rain chance, from the same

@@ -368,7 +368,7 @@ body.alpen .alpen-view { display: block; }
 
 <section>
   <h2 data-de="Nächste 10 Tage: Konsens">Próximos 10 dias: consenso</h2>
-  <p class="sub" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: zwischen 6 und 18 Uhr aus der Bewölkung der Modelle geschätzt, abzüglich der Zeiträume mit wahrscheinlichem Regen. Vormittag und Nachmittag gelb nach erwarteter Sonne: kräftiges Gelb, fast durchgehend Sonne; helles Gelb, Sonne und Wolken (blau: Regen wahrscheinlich). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas entre 6h e 18h pela nebulosidade dos modelos, descontando os períodos em que a chuva é provável. Manhã e tarde em amarelo pelo sol esperado: amarelo forte, sol em quase todo o período; amarelo claro, sol entre nuvens (em azul, chuva provável). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
+  <p class="sub" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: von Sonnenaufgang bis Sonnenuntergang aus der Bewölkung der Modelle geschätzt (hohe, dünne Wolken zählen halb), abzüglich der Zeiträume mit wahrscheinlichem Regen. Vormittag und Nachmittag gelb nach erwarteter Sonne: kräftiges Gelb, fast durchgehend Sonne; helles Gelb, Sonne und Wolken (blau: Regen wahrscheinlich). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas do nascer ao pôr do sol pela nebulosidade dos modelos (nuvens altas e finas contam pela metade), descontando os períodos em que a chuva é provável. Manhã e tarde em amarelo pelo sol esperado: amarelo forte, sol em quase todo o período; amarelo claro, sol entre nuvens (em azul, chuva provável). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
   <div class="days" id="days"></div>
 </section>
 
@@ -619,13 +619,37 @@ const MINI = {
   eye: mini('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
 };
 
+// ---------- sunshine ----------
+// Share of the sky (0-1) that lets the sun through. High cloud (cirrus) counts half: the sun shines through it, and
+// counting it as overcast hid about an hour of sun a day in Nov-Dec. Checked on 210 station days on 30/12/2026:
+// together with the real day length below, typical error 1,78 -> 1,53 h a day. The Worker's verify.js uses the same rule.
+function clearShare(total, low, mid, high) {
+  if (total == null) return null;
+  const all = 1 - total / 100;
+  return low == null || mid == null || high == null ? all : Math.max(all, (1 - low / 100) * (1 - mid / 100) * (1 - high / 200));
+}
+// One hour's expected sun (0-1): the models' median, an hour in which a model rains counting little for it, times the
+// learned factor, less 0.8 x the chance of rain. The 10 days, their periods and the hourly strip all use this.
+function sunOfHour(models, key, chance) {
+  const clear = median(models.map((s) => s.hourly[key]).filter((x) => x?.k != null).map((x) => x.k * ((x.p ?? 0) >= 0.5 ? 0.3 : 1)));
+  return clear == null ? null : Math.min(1, clear * (learning()?.sunFactor ?? 1)) * (1 - 0.8 * (chance ?? 0) / 100);
+}
+// How much of the hour from h to h+1 is daylight on that date (0-1). Canela has ~10 h of light in June, ~14 h in December.
+function daylightOf(date, h) {
+  const J = Math.round((Date.parse(date) - Date.parse(date.slice(0, 4) + '-01-01')) / 864e5) + 1, lat = LOC.lat * Math.PI / 180;
+  const N = 24 / Math.PI * Math.acos(-Math.tan(lat) * Math.tan(0.409 * Math.sin(2 * Math.PI * J / 365 - 1.39)));
+  const B = 2 * Math.PI * (J - 81) / 364, eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const noon = 12 + (-45 - LOC.lon) / 15 - eot / 60; // local time is UTC-3
+  return Math.max(0, Math.min(h + 1, noon + N / 2) - Math.max(h, noon - N / 2));
+}
+
 // ---------- source loaders ----------
 // Each loader resolves to source objects: { id, name, org, days: {date: {max,min,pr,cat,text}}, hourly: {key: {t,p}}, now }
 async function loadOpenMeteoModels() {
   const q = new URLSearchParams({
     latitude: LOC.lat, longitude: LOC.lon, timezone: LOC.tz, forecast_days: DAYS,
     daily: 'temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code',
-    hourly: 'temperature_2m,precipitation,cloud_cover',
+    hourly: 'temperature_2m,precipitation,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high',
     models: OM_MODELS.map((m) => m.id).join(','),
   });
   const d = await fetchWithTimeout('https://api.open-meteo.com/v1/forecast?' + q);
@@ -639,7 +663,8 @@ async function loadOpenMeteoModels() {
     });
     d.hourly.time.forEach((t, i) => {
       const v = d.hourly[`temperature_2m_${m.id}`]?.[i];
-      if (v != null) src.hourly[t] = { t: v, p: d.hourly[`precipitation_${m.id}`]?.[i], c: d.hourly[`cloud_cover_${m.id}`]?.[i] };
+      const at = (x) => d.hourly[`${x}_${m.id}`]?.[i];
+      if (v != null) src.hourly[t] = { t: v, p: at('precipitation'), c: at('cloud_cover'), k: clearShare(at('cloud_cover'), at('cloud_cover_low'), at('cloud_cover_mid'), at('cloud_cover_high')) };
     });
     return src;
   }).filter((s) => Object.keys(s.days).length);
@@ -1080,8 +1105,7 @@ function renderOutlook() {
   const sunOf = (x) => {
     const t = x.key.slice(11, 16);
     if (!rise || !set || t <= rise || t > set) return null; // night (the hour's value is at its end)
-    const clear = median(models.map((s) => s.hourly[x.key]).filter((h) => h?.c != null).map((h) => (1 - h.c / 100) * ((h.p ?? 0) >= 0.5 ? 0.3 : 1)));
-    return clear == null ? null : Math.min(1, clear * (learning()?.sunFactor ?? 1)) * (1 - 0.8 * x.chance / 100);
+    return sunOfHour(models, x.key, x.chance);
   };
   hr.forEach((x) => { x.sun = sunOf(x); });
   const sunCls = (x) => (x.sun == null ? '' : x.sun >= 9 / 13 ? ' sun-hi' : x.sun >= 4.5 / 13 ? ' sun-mid' : '');
@@ -1359,7 +1383,7 @@ function restOfToday(sources, date) {
   };
 }
 
-// Hours of sun from 6h to 18h. Each hour: the models' median clear-sky share (an hour in which a model
+// Hours of sun from sunrise to sunset. Each hour: the models' median clear-sky share (an hour in which a model
 // rains counts little for it), reduced by the ensembles' chance of rain in that period, since a period
 // that very likely rains is mostly overcast even when single models show breaks.
 // (Open-Meteo's own sunshine_duration was not usable: coarse models give near 0 or 12 h whatever the clouds.)
@@ -1367,20 +1391,21 @@ function sunHours(date, sources, ensPeriods) {
   const models = sources.filter((s) => s.kind === 'model');
   // Today, like the rest of the row, only the daylight hours still ahead count (no rescaling to a full day)
   const nowKey = localHourKey(new Date()), isToday = date === nowKey.slice(0, 10);
-  let sum = 0, hours = 0;
-  for (let h = 6; h <= 18; h++) {
+  let sum = 0, light = 0;
+  for (let h = 4; h <= 20; h++) {
+    const w = daylightOf(date, h);
+    if (!w) continue;
     const key = `${date}T${String(h).padStart(2, '0')}:00`;
     if (isToday && key <= nowKey) continue;
-    const clear = median(models.map((s) => s.hourly[key]).filter((x) => x?.c != null)
-      .map((x) => (1 - x.c / 100) * ((x.p ?? 0) >= 0.5 ? 0.3 : 1)));
-    if (clear == null) continue;
     const e = ensPeriods?.[Math.floor(h / 6)];
-    const rain = e?.total >= 20 ? periodChance(e.wet / e.total * 100) / 100 : 0;
-    // Learned from the self-checking: how much clear sky was actually seen against what was expected
-    sum += Math.min(1, clear * (learning()?.sunFactor ?? 1)) * (1 - 0.8 * rain); hours++;
+    const sun = sunOfHour(models, key, e?.total >= 20 ? periodChance(e.wet / e.total * 100) : 0);
+    if (sun == null) continue;
+    sum += w * sun; light += w;
   }
-  if (isToday) return hours ? { sun: sum, n: models.filter((s) => s.hourly[`${date}T18:00`]?.c != null).length, today: true } : null;
-  return hours >= 10 ? { sun: sum * 13 / hours, n: models.filter((s) => s.hourly[`${date}T12:00`]?.c != null).length } : null;
+  if (isToday) return light ? { sun: sum, share: sum / light, n: models.filter((s) => s.hourly[`${date}T18:00`]?.c != null).length, today: true } : null;
+  // Hours without data count like the others; a day with little of its daylight covered gives no estimate
+  const full = Array.from({ length: 17 }, (_, j) => daylightOf(date, j + 4)).reduce((a, b) => a + b, 0);
+  return light >= full * 0.75 ? { sun: sum * full / light, share: sum / light, n: models.filter((s) => s.hourly[`${date}T12:00`]?.c != null).length } : null;
 }
 
 function consensus(sources, dates, ensAll = {}) {
@@ -1436,10 +1461,10 @@ function consensus(sources, dates, ensAll = {}) {
       const wetish = (cats.drizzle || 0) + (cats.rain || 0) + showers + storms;
       sky[2][1] += wetish; // a wet label with under 1 mm reads as a cloudy day
       cat = sky.sort((a, b) => b[1] - a[1])[0][0];
-      // The day's hours of sun say more about a dry day's sky than the models' icon votes (~13 h of daylight)
-      const sun = sunny?.sun;
+      // The day's share of sunny daylight says more about a dry day's sky than the models' icon votes
+      const sun = sunny?.share;
       if (rest?.cloud != null && cat !== 'fog') cat = rest.cloud < 30 ? 'sun' : rest.cloud < 70 ? 'partly' : 'cloud'; // today: the sky still ahead
-      else if (sun != null && cat !== 'fog') cat = sun >= 9 ? 'sun' : sun >= 4.5 ? 'partly' : 'cloud'; // same 30 % / 70 % cloud lines as the periods
+      else if (sun != null && cat !== 'fog') cat = sun >= 9 / 13 ? 'sun' : sun >= 4.5 / 13 ? 'partly' : 'cloud'; // same 30 % / 70 % cloud lines as the periods
       text = T({ sun: 'Sol', partly: 'Sol entre nuvens', cloud: 'Nublado', fog: 'Nevoeiro' }, { sun: 'Sonnig', partly: 'Sonne und Wolken', cloud: 'Bewölkt', fog: 'Nebel' })[cat];
       // The suffix follows the amount shown beside it: "garoa" only when what falls, if it rains, is a drizzle
       if (dayChance != null ? dayChance >= 20 : pr != null && pr >= 0.2) {
@@ -1485,9 +1510,9 @@ function periodsOf(date, sources, ensPeriods) {
     if (!night && keys.length) {
       let sum = 0, n = 0;
       for (const k of keys) {
-        const clear = median(models.map((s) => s.hourly[k]).filter((x) => x?.c != null).map((x) => (1 - x.c / 100) * ((x.p ?? 0) >= 0.5 ? 0.3 : 1)));
-        if (clear == null) continue;
-        sum += Math.min(1, clear * (learning()?.sunFactor ?? 1)) * (1 - 0.8 * (chance ?? 0) / 100); n++;
+        const w = daylightOf(date, +k.slice(11, 13)), sun = w ? sunOfHour(models, k, chance) : null;
+        if (sun == null) continue;
+        sum += w * sun; n += w;
       }
       if (n) { sunShare = sum / n; sunH = sum; }
     }

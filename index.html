@@ -292,6 +292,13 @@ body.alpen.place.wet .ap-head h1, body.alpen.place.wet .ap-d b { font-family: 'A
 body.alpen.place.wet .ap-head .ap-what, body.alpen.place.wet .ap-table th { font-family: 'Varela Round', sans-serif; }
 body.alpen.place.wet .ap-c .pc { font-family: 'Amaranth', sans-serif; background: #d8f5e0; color: #14682f; }
 body.alpen.place.wet .ap-c.poss .pc { background: #ffe6c2; color: #8f4700; }
+body.alpen.place.wet .ap-head { padding-top: 10px; }
+body.alpen.place.wet .ap-head h1 { display: flex; justify-content: center; align-items: center; gap: 12px; }
+body.alpen.place.wet .ap-head h1 img { height: 70px; width: auto; }
+body.alpen.place.wet .ap-head .ap-what { margin-top: 4px; }
+@media (max-width: 480px) { body.alpen.place.wet .ap-head h1 { gap: 9px; } body.alpen.place.wet .ap-head h1 img { height: 54px; } }
+/* Varela Round is wide: tighter cells keep the table, ⚡ included, inside a narrow phone */
+@media (max-width: 400px) { body.alpen.place.wet .ap-table td { padding: 4px 2px; } body.alpen.place.wet .ap-table td:first-child { padding-left: 8px; } body.alpen.place.wet .ap-c .mm { font-size: 12.5px; min-width: 40px; margin-left: 4px; } body.alpen.place.wet .ap-c .pc { font-size: 14px; min-width: 42px; padding: 2px 5px; } body.alpen.place.wet .ap-d b { font-size: 16px; } body.alpen.place.wet .ap-d span { font-size: 11px; } body.alpen.place.wet .ap-head h1 { font-size: 23px; } body.alpen.place.wet .ap-head h1 img { height: 48px; } }
 body.alpen.place.wet .ap-head .ap-what b { color: #66ffff; }
 body.alpen.place.wet .ap-d b { color: #00467f; text-transform: capitalize; }
 body.alpen.place.wet .ap-table th { background: transparent; border: 0; }
@@ -486,7 +493,7 @@ const ALPEN = new URLSearchParams(location.search).has('alpen');
 // station and do not hold elsewhere.
 const PLACES = {
   ibiraquera: { lat: -28.1551, lon: -48.6573, alt: 6, title: 'Tempo na Barra de Ibiraquera' }, // Imbituba, SC
-  wetnwild: { lat: -23.1019, lon: -47.0093, alt: 674, title: 'Tempo no Wet’n Wild', theme: 'wet', // Rod. dos Bandeirantes km 72, Itupeva/Vinhedo, SP
+  wetnwild: { lat: -23.1019, lon: -47.0093, alt: 674, title: 'Tempo no Wet’n Wild', theme: 'wet', logo: 'wetnwild-logo.png', // Rod. dos Bandeirantes km 72, Itupeva/Vinhedo, SP
     fonts: 'https://fonts.googleapis.com/css2?family=Amaranth:wght@700&family=Varela+Round&display=swap' },
 };
 const PLACE = PLACES[new URLSearchParams(location.search).get('local')] || null;
@@ -506,7 +513,10 @@ function applyStaticLang() {
       if (PLACE.theme) document.body.classList.add(PLACE.theme);
       if (PLACE.fonts) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: PLACE.fonts }));
       document.title = PLACE.title;
-      document.querySelector('.ap-head h1').textContent = PLACE.title;
+      const h1 = document.querySelector('.ap-head h1');
+      h1.textContent = PLACE.logo ? 'Tempo no ' : PLACE.title;
+      // The logo stands for the park's name; if it does not load, its alt text completes the title
+      if (PLACE.logo) h1.append(Object.assign(new Image(640, 188), { src: PLACE.logo, alt: 'Wet’n Wild' }));
     }
   }
   if (!DE) return;

@@ -1161,6 +1161,17 @@ const learnedCalib = (chance) => learning()?.rainCalib?.[Math.min(9, Math.floor(
 const calibBin = (arr, chance) => (chance == null ? null : arr?.[Math.min(9, Math.floor(chance / 10))] ?? null);
 const periodChance = (chance) => calibBin(learning()?.periodCalib, chance) ?? chance;
 const dayChanceCal = (chance) => calibBin(learning()?.dayCalib, chance) ?? chance;
+// The day's calibrated chance, never below that of its wettest period: the two calibrations are learned separately,
+// but it cannot be likelier to rain in the afternoon than on the day. Today, also never below the Agora banner's
+// chance up to 20h, which spans several periods. null without ensembles.
+function dayChanceOf(date, ensAll) {
+  const e = ensAll?.perDay?.[date];
+  if (!e?.total) return null;
+  const parts = (ensAll.perPeriod?.[date] || []).filter((x) => x?.total >= 20).map((x) => periodChance(x.wet / x.total * 100));
+  const nowKey = localHourKey(new Date());
+  if (date === nowKey.slice(0, 10)) parts.push(windowChance(nowKey, date + 'T20:00') ?? 0);
+  return Math.max(dayChanceCal(e.wet / e.total * 100), ...parts);
+}
 
 const MODEL_NAME = Object.fromEntries(OM_MODELS.map((m) => [m.id, m.name]));
 const RULE_NAME = {
@@ -1389,8 +1400,7 @@ function consensus(sources, dates, ensAll = {}) {
     const pr = trimmedMean(prs);
     const cats = {}; vals.forEach((v) => { if (v.cat) cats[v.cat] = (cats[v.cat] || 0) + 1; });
     const storms = cats.storm || 0, showers = cats.showers || 0;
-    const eDay = ensAll.perDay?.[date];
-    const dayChance = eDay?.total ? dayChanceCal(eDay.wet / eDay.total * 100) : prs.length ? prs.filter((p) => p >= 1).length / prs.length * 100 : null;
+    const dayChance = dayChanceOf(date, ensAll) ?? (prs.length ? prs.filter((p) => p >= 1).length / prs.length * 100 : null);
     const wetPeriods = (ensAll.perPeriod?.[date] || []).map((e, p) => (e?.total >= 20 && periodChance(e.wet / e.total * 100) >= 50 ? p : null)).filter((p) => p != null);
     const showery = showers > (cats.rain || 0);
     const stormy = storms >= Math.max(2, vals.length / 4);
@@ -1559,12 +1569,11 @@ function renderAlpen(cons, ensAll, sources) {
 }
 
 function renderDays(cons, ensAll, sources) {
-  const ens = ensAll.perDay || {};
   $('days').innerHTML = cons.map((c, i) => {
     const { wd, dm } = dayLabel(c.date, i);
     const periods = periodsOf(c.date, sources, ensAll.perPeriod?.[c.date]);
-    const e = ens[c.date];
-    const prob = e && e.total ? Math.round(dayChanceCal(e.wet / e.total * 100)) : null;
+    const dayP = dayChanceOf(c.date, ensAll);
+    const prob = dayP != null ? Math.round(dayP) : null;
     const rainTxt = prob != null ? T(`${prob}% de chance`, `${prob} % Wahrscheinlichkeit`) : T(`${c.wetSources} de ${c.prN} fontes`, `${c.wetSources} von ${c.prN} Quellen`);
     const pct = prob != null ? prob : (c.prN ? Math.round(c.wetSources / c.prN * 100) : 0);
     // Rain agreement: how lopsided the wet/dry split is (ensemble scenarios, or sources without them)

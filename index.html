@@ -36,7 +36,7 @@
 html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
 .wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); grid-template-columns: minmax(0, 1fr);
   display: grid; gap: 28px; }
 a { color: var(--accent); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -65,9 +65,10 @@ section { min-width: 0; }
 .chip.wait::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--line); margin-right: 6px; }
 
 /* Agora */
-.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px 16px; align-items: start; }
-.now > details { grid-column: 1 / -1; }
-.cam { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px 16px; align-items: stretch; }
+/* Side by side: the numbers and the photo; below them, the details (one column on a phone, in the same order) */
+.now > .more { grid-column: 1 / -1; }
+.cam { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; align-content: start; }
 .cam img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2); max-width: 100%; }
 .cam figcaption { padding: 12px 16px 14px; display: grid; gap: 8px; }
 .cam-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -120,14 +121,15 @@ section { min-width: 0; }
 .evc.alta { border-color: var(--warm); color: var(--warm); font-weight: 700; }
 .evc.média { border-color: var(--sun); color: var(--sun); font-weight: 600; }
 .evc.conv { border-color: var(--bad); color: var(--bad); font-weight: 600; }
-/* everything long, collapsed */
-.more summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); width: max-content; }
+/* details, below the photo */
+.more { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 16px; min-width: 0; }
+.more h3 { margin: 0; font: 700 16px/1.2 var(--f-display); }
 .more-body { display: grid; gap: 6px; padding-top: 8px; font-size: 13.5px; }
 .more-body p { margin: 0; }
 .more-body .when { color: var(--muted); font-size: 12.5px; }
-.more-body .detail, .now-src { font-size: 12.5px; color: var(--muted); margin: 0; }
-.now-src:empty { display: none; }
-.now-notes { display: grid; gap: 6px; }
+.more-body .detail { font-size: 12.5px; color: var(--muted); margin: 0; }
+#fold-explain .sub { margin-bottom: 6px; }
+#updated-detail { margin: 10px 0 0; }
 .more-body .detail a { margin-left: 6px; white-space: nowrap; }
 .ol-events { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 .ol-events li.alta { color: var(--warm); font-weight: 600; }
@@ -202,9 +204,9 @@ tr.median th, tr.median td { background: var(--surface-2); font-weight: 700; }
 
 /* Gráficos */
 .charts { display: grid; gap: 16px; }
-.chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.chartbox { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 .chartbox h3 { margin: 0 0 8px; font: 600 14px var(--f-body); }
-.chartbox .cv { position: relative; height: 280px; }
+.chartbox .cv { position: relative; height: 280px; overflow: hidden; }
 .chartbox .cv.short { height: 170px; }
 
 /* Widgets */
@@ -242,7 +244,7 @@ tr.median th, tr.median td { background: var(--surface-2); font-weight: 700; }
 .change-notice a { margin-left: 6px; white-space: nowrap; font-weight: 600; }
 
 /* Secções recolhidas */
-.fold { min-width: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+.fold { min-width: 0; border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: -10px; } /* listed one after the other: less air between them */
 .fold summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 12px; }
 .fold summary::-webkit-details-marker { display: none; }
 .fold summary h2 { margin: 0; }
@@ -250,8 +252,6 @@ tr.median th, tr.median td { background: var(--surface-2); font-weight: 700; }
 .fold summary .hint::after { content: " ▾"; }
 .fold[open] summary .hint::after { content: " ▴"; }
 .fold[open] summary { margin-bottom: 8px; }
-.fold.mini { border-top: 0; padding-top: 0; }
-.fold.mini summary h3 { margin: 0; font: 600 15px var(--f-body); }
 .fold summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
 footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
@@ -260,16 +260,13 @@ footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
 @media (max-width: 820px) {
   .now { grid-template-columns: minmax(0, 1fr); }
 }
-/* Phone (same 820px limit; the order of the blocks is set by arrange() in the script) */
-body:not(.phone) .phone-only { display: none; }
-body.phone .now > .more { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 16px; min-width: 0; }
-body.phone .more summary { pointer-events: none; list-style: none; color: var(--ink); font: 700 16px/1.2 var(--f-display); }
-body.phone .more summary::-webkit-details-marker { display: none; }
-body.phone .fold.mini { border-top: 1px solid var(--line); padding-top: 14px; }
-body.phone .fold.mini summary h3 { font: 700 22px/1.2 var(--f-display); font-stretch: 85%; }
-body.phone .now-notes .now-src { font-size: 13.5px; }
-body.phone .fold { margin-bottom: -10px; } /* closed, one after the other: less air between them */
-body.phone #updated-detail { margin: 10px 0 0; }
+/* Room for two columns: radar and satellite on the left, what to expect on the right */
+@media (min-width: 821px) {
+  .more-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 34px; grid-template-rows: auto 1fr; }
+  .more-body > p { grid-column: 1; }
+  .more-body > ul { grid-column: 2; grid-row: 1 / span 2; align-content: start; }
+  .more-body > ul:only-child { grid-column: 1 / -1; }
+}
 /* The day rows need more width than the rest of the page before they fit on one line */
 @media (max-width: 1040px) {
   .day { grid-template-columns: 70px 28px minmax(0, 1fr) max-content; grid-template-areas: "when ic cond temps" "per per per per" "rain rain agree agree"; row-gap: 8px; column-gap: 10px; }
@@ -370,12 +367,6 @@ body.alpen .alpen-view { display: block; }
   </div>
 </header>
 
-<section id="sec-status">
-  <div class="status" id="status"></div>
-  <p class="updated phone-only" id="updated-detail"></p>
-  <p class="change-notice" id="change-notice" hidden></p>
-</section>
-
 <section>
   <h2 data-de="Jetzt">Agora</h2>
   <div class="now">
@@ -389,33 +380,17 @@ body.alpen .alpen-view { display: block; }
         <div class="cam-time" id="cam-time"></div>
       </figcaption>
     </figure>
-    <details class="fold mini" id="fold-now">
-      <summary><h3 data-de="Jetzt laut jeder Quelle">Agora segundo cada fonte</h3><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
-      <div class="now-list" id="now-list"></div>
-    </details>
+    <div class="more" id="now-more" hidden>
+      <h3 data-de="Details">Detalhes</h3>
+      <div class="more-body" id="ol-details"></div>
+    </div>
   </div>
 </section>
 
 <section id="sec-days">
   <h2 data-de="Nächste 10 Tage: Konsens">Próximos 10 dias: consenso</h2>
-  <p class="sub" id="days-note" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: von Sonnenaufgang bis Sonnenuntergang aus der Bewölkung der Modelle geschätzt (hohe, dünne Wolken zählen halb), abzüglich der Zeiträume mit wahrscheinlichem Regen. Vormittag und Nachmittag gelb nach erwarteter Sonne: kräftiges Gelb, fast durchgehend Sonne; helles Gelb, Sonne und Wolken (blau: Regen wahrscheinlich). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas do nascer ao pôr do sol pela nebulosidade dos modelos (nuvens altas e finas contam pela metade), descontando os períodos em que a chuva é provável. Manhã e tarde em amarelo pelo sol esperado: amarelo forte, sol em quase todo o período; amarelo claro, sol entre nuvens (em azul, chuva provável). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
   <div class="days" id="days"></div>
 </section>
-
-<details class="fold phone-only" id="fold-explain">
-  <summary><h2 data-de="So liest man „Jetzt“">Como ler o Agora</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
-</details>
-
-<details class="fold phone-only" id="fold-days">
-  <summary><h2 data-de="So liest man die 10 Tage">Como ler os 10 dias</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
-</details>
-
-<details class="fold" id="fold-table">
-  <summary><h2 data-de="Vergleich nach Quelle">Comparação por fonte</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
-  <p class="sub" data-de="Höchst- / Tiefstwert in °C und Tagesniederschlag in L/qm (heute: nur der noch erwartete). Jedes Modell rechnet unabhängig; weicht eines um 3 °C oder mehr vom Median ab, wird die Zelle hervorgehoben. Die Zeile „Konsens“ ist das, was in den 10 Tagen steht: Median der Temperaturen und, beim Regen, die Menge, falls es regnet.">Máxima / mínima em °C e chuva do dia em mm (hoje: só a que ainda falta). Cada modelo é calculado de forma independente; quando um diverge 3 °C ou mais da mediana, a célula fica destacada. A linha Consenso é o que aparece nos 10 dias: mediana das temperaturas e, na chuva, quanto chove se chover.</p>
-  <div class="tablebox"><table id="table"></table></div>
-  <div class="legend"><span data-de="weicht 3 °C oder mehr vom Median ab">diverge 3 °C ou mais da mediana</span></div>
-</details>
 
 <section id="sec-72h">
   <h2 data-de="Nächste 72 Stunden">Próximas 72 horas</h2>
@@ -425,6 +400,31 @@ body.alpen .alpen-view { display: block; }
     <div class="chartbox"><h3 data-de="Niederschlag (L/qm pro Stunde)">Chuva (mm/h)</h3><div class="cv short"><canvas id="c-rain"></canvas></div></div>
   </div>
 </section>
+
+<!-- Collapsed items, in pairs: Agora (how to read it, by source), the 10 days (how to read them, by source), then the rest -->
+<details class="fold" id="fold-explain">
+  <summary><h2 data-de="So liest man „Jetzt“">Como ler o Agora</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
+  <p class="sub" id="ol-source"></p>
+  <p class="sub" id="now-src"></p>
+  <p class="sub" id="now-model"></p>
+</details>
+
+<details class="fold" id="fold-now">
+  <summary><h2 data-de="Jetzt laut jeder Quelle">Agora segundo cada fonte</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
+  <div class="now-list" id="now-list"></div>
+</details>
+
+<details class="fold" id="fold-days">
+  <summary><h2 data-de="So liest man die 10 Tage">Como ler os 10 dias</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
+  <p class="sub" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: von Sonnenaufgang bis Sonnenuntergang aus der Bewölkung der Modelle geschätzt (hohe, dünne Wolken zählen halb), abzüglich der Zeiträume mit wahrscheinlichem Regen. Vormittag und Nachmittag gelb nach erwarteter Sonne: kräftiges Gelb, fast durchgehend Sonne; helles Gelb, Sonne und Wolken (blau: Regen wahrscheinlich). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas do nascer ao pôr do sol pela nebulosidade dos modelos (nuvens altas e finas contam pela metade), descontando os períodos em que a chuva é provável. Manhã e tarde em amarelo pelo sol esperado: amarelo forte, sol em quase todo o período; amarelo claro, sol entre nuvens (em azul, chuva provável). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
+</details>
+
+<details class="fold" id="fold-table">
+  <summary><h2 data-de="Vergleich nach Quelle">Comparação por fonte</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
+  <p class="sub" data-de="Höchst- / Tiefstwert in °C und Tagesniederschlag in L/qm (heute: nur der noch erwartete). Jedes Modell rechnet unabhängig; weicht eines um 3 °C oder mehr vom Median ab, wird die Zelle hervorgehoben. Die Zeile „Konsens“ ist das, was in den 10 Tagen steht: Median der Temperaturen und, beim Regen, die Menge, falls es regnet.">Máxima / mínima em °C e chuva do dia em mm (hoje: só a que ainda falta). Cada modelo é calculado de forma independente; quando um diverge 3 °C ou mais da mediana, a célula fica destacada. A linha Consenso é o que aparece nos 10 dias: mediana das temperaturas e, na chuva, quanto chove se chover.</p>
+  <div class="tablebox"><table id="table"></table></div>
+  <div class="legend"><span data-de="weicht 3 °C oder mehr vom Median ab">diverge 3 °C ou mais da mediana</span></div>
+</details>
 
 <details class="fold" id="fold-stats">
   <summary><h2 data-de="Trefferquote">Índice de acertos</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
@@ -481,6 +481,12 @@ body.alpen .alpen-view { display: block; }
     <a href="https://wttr.in/Canela,RS?lang=pt" target="_blank" rel="noopener" data-de-href="https://wttr.in/Canela,RS?lang=de"><b>wttr.in</b><span data-de="Textübersicht">Resumo em texto</span></a>
   </div>
 </details>
+
+<section id="sec-status">
+  <div class="status" id="status"></div>
+  <p class="updated" id="updated-detail"></p>
+  <p class="change-notice" id="change-notice" hidden></p>
+</section>
 
 <footer data-de-html='Daten werden bei jedem Öffnen der Seite und danach alle 30 Minuten direkt von den Quellen geladen.
   Modelle über &lt;a href="https://open-meteo.com/" target="_blank" rel="noopener"&gt;Open-Meteo&lt;/a&gt; (CC BY 4.0): ECMWF IFS und AIFS, NOAA GFS und AIGFS, DWD ICON, CMC GEM, JMA, Météo-France ARPEGE, UK Met Office und CMA GRAPES.
@@ -1393,30 +1399,6 @@ function renderUpdated() {
   $('updated').title = $('updated-detail').textContent = parts.length ? T('Última atualização · ', 'Letzte Aktualisierung · ') + parts.join(' · ') : '';
 }
 
-// ---------- phone layout ----------
-// On a phone: now, photo, details, the 10 days, 72 hours; then everything collapsed and, last, the state of the sources.
-// The blocks are moved (not only reordered by CSS) so that reading aloud and the keyboard follow the same order.
-const PHONE = window.matchMedia('(max-width: 820px)');
-function arrange() {
-  const phone = PHONE.matches, more = $('now-more'), notes = $('now-notes');
-  document.body.classList.toggle('phone', phone);
-  if (phone) {
-    if (more) { more.open = true; $('cam').after(more); }
-    if (notes) $('fold-explain').append(notes);
-    $('fold-days').append($('days-note'));
-    // Collapsed items in pairs: Agora (how to read, by source), the 10 days (how to read, by source), then the rest
-    $('sec-days').after($('sec-72h'), $('fold-explain'), $('fold-now'), $('fold-days'), $('fold-table'));
-    document.querySelector('.wrap > footer').before($('sec-status'));
-  } else {
-    if (more) { $('now-main').append(more); more.querySelector('.more-body').append(notes); }
-    $('cam').after($('fold-now'));
-    $('days').before($('days-note'));
-    $('sec-days').after($('fold-explain'), $('fold-days'), $('fold-table'), $('sec-72h'));
-    document.querySelector('header.top').after($('sec-status'));
-  }
-  more?.querySelector('summary').setAttribute('tabindex', phone ? '-1' : '0');
-}
-
 // ---------- rendering ----------
 const STATUS = [
   ['om', T('Open-Meteo · 10 modelos', 'Open-Meteo · 10 Modelle')], ['ens', 'Ensembles ECMWF + GFS'], ['metno', 'MET Norway'], ['wttr', 'wttr.in'], ['clima', 'Clima & Radar'], ['wo', 'Wetteronline'],
@@ -1432,13 +1414,12 @@ function renderStatus(st) {
 
 function renderNow(cur, sources) {
   const main = $('now-main');
-  // On a phone these sit outside now-main: the details below the photo, their explanation collapsed at the end
-  $('now-more')?.remove(); $('now-notes')?.remove();
+  $('now-more').hidden = !cur;
   if (cur) {
     const info = wmoInfo(cur.weather_code);
     const hm = (s) => s ? s.slice(11, 16) : '–';
     // Read at a glance: headline, verdict for the next hours, a few icon chips, the hourly strip;
-    // everything longer sits in "Detalhes"
+    // everything longer sits in "Detalhes", below the photo
     main.innerHTML = `
       <div class="hero">
         <span class="big num">${fmt(cur.temperature_2m)}°</span><span id="now-icon">${icon(info.cat, '')}</span>
@@ -1455,21 +1436,9 @@ function renderNow(cur, sources) {
         <span class="cn" title="${T('Pôr do sol', 'Sonnenuntergang')}">${MINI.set}${hm(cur.sunset)}</span>
         <span class="cn" id="now-vis" title="${T('Visibilidade (câmera)', 'Sicht (Kamera)')}" hidden></span>
       </div>
-      <div class="outlook" id="outlook"></div>
-      <details class="more" id="now-more">
-        <summary>${T('Detalhes', 'Details')}</summary>
-        <div class="more-body">
-          <div id="ol-details"></div>
-          <div class="now-notes" id="now-notes">
-          <p class="now-src" id="ol-source"></p>
-          <p class="now-src" id="now-src"></p>
-          <p class="now-src">${T(`Agora: Open-Meteo, melhor modelo para o local · nuvens ${fmt(cur.cloud_cover)}% · pressão ${fmt(cur.pressure_msl)} hPa.`,
-            `Jetzt: Open-Meteo, bestes Modell für den Ort · Bewölkung ${fmt(cur.cloud_cover)} % · Luftdruck ${fmt(cur.pressure_msl)} hPa.`)}</p>
-          </div>
-        </div>
-      </details>`;
-    $('now-more').open = true;
-    arrange();
+      <div class="outlook" id="outlook"></div>`;
+    $('now-model').textContent = T(`Agora: Open-Meteo, melhor modelo para o local · nuvens ${fmt(cur.cloud_cover)}% · pressão ${fmt(cur.pressure_msl)} hPa.`,
+      `Jetzt: Open-Meteo, bestes Modell für den Ort · Bewölkung ${fmt(cur.cloud_cover)} % · Luftdruck ${fmt(cur.pressure_msl)} hPa.`);
     lastCur = cur; lastNowSources = sources;
     applyCameraToNow();
     renderOutlook();
@@ -1856,8 +1825,6 @@ async function loadAll() {
 }
 
 applyStaticLang();
-arrange();
-PHONE.addEventListener('change', () => { arrange(); if (lastSources.length) renderCharts(lastSources); });
 document.querySelectorAll('details.fold').forEach((d) => d.addEventListener('toggle', () => {
   d.querySelector('.hint').textContent = d.open ? T('Ocultar', 'Ausblenden') : T('Mostrar', 'Anzeigen');
 }));

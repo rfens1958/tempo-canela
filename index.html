@@ -1404,7 +1404,8 @@ function arrange() {
     if (more) { more.open = true; $('cam').after(more); }
     if (notes) $('fold-explain').append(notes);
     $('fold-days').append($('days-note'));
-    $('sec-days').after($('sec-72h'), $('fold-explain'), $('fold-days'), $('fold-now'), $('fold-table'));
+    // Collapsed items in pairs: Agora (how to read, by source), the 10 days (how to read, by source), then the rest
+    $('sec-days').after($('sec-72h'), $('fold-explain'), $('fold-now'), $('fold-days'), $('fold-table'));
     document.querySelector('.wrap > footer').before($('sec-status'));
   } else {
     if (more) { $('now-main').append(more); more.querySelector('.more-body').append(notes); }

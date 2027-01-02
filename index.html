@@ -259,6 +259,15 @@ footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; }
 @media (max-width: 820px) {
   .now { grid-template-columns: minmax(0, 1fr); }
 }
+/* Phone (same 820px limit; the order of the blocks is set by arrange() in the script) */
+body:not(.phone) .phone-only { display: none; }
+body.phone .now > .more { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 16px; min-width: 0; }
+body.phone .more summary { pointer-events: none; list-style: none; color: var(--ink); font: 700 16px/1.2 var(--f-display); }
+body.phone .more summary::-webkit-details-marker { display: none; }
+body.phone .fold.mini { border-top: 1px solid var(--line); padding-top: 14px; }
+body.phone .fold.mini summary h3 { font: 700 22px/1.2 var(--f-display); font-stretch: 85%; }
+body.phone .fold { margin-bottom: -10px; } /* closed, one after the other: less air between them */
+body.phone #updated-detail { margin: 10px 0 0; }
 /* The day rows need more width than the rest of the page before they fit on one line */
 @media (max-width: 1040px) {
   .day { grid-template-columns: 70px 28px minmax(0, 1fr) max-content; grid-template-areas: "when ic cond temps" "per per per per" "rain rain agree agree"; row-gap: 8px; column-gap: 10px; }
@@ -359,8 +368,9 @@ body.alpen .alpen-view { display: block; }
   </div>
 </header>
 
-<section>
+<section id="sec-status">
   <div class="status" id="status"></div>
+  <p class="updated phone-only" id="updated-detail"></p>
   <p class="change-notice" id="change-notice" hidden></p>
 </section>
 
@@ -369,11 +379,11 @@ body.alpen .alpen-view { display: block; }
   <div class="now">
     <div class="now-main" id="now-main"></div>
     <figure class="cam" id="cam">
-      <a href="https://camerasdaserra.com.br/cameras/152" target="_blank" rel="noopener" title="Abrir a câmera ao vivo" data-de-title="Live-Kamera öffnen">
+      <a class="cam-link" href="https://camerasdaserra.com.br/cameras/152" target="_blank" rel="noopener" title="Abrir a câmera ao vivo" data-de-title="Live-Kamera öffnen">
         <img id="cam-img" alt="Foto mais recente da câmera do Mirante do Alpen Park, em Canela, voltada para leste" data-de-alt="Neuestes Foto der Kamera am Aussichtspunkt des Alpen Park, Canela, Blick nach Osten" width="640" height="360">
       </a>
       <figcaption>
-        <div class="cam-head"><span class="eyebrow" data-de="Kamera · Alpen Park, Aussichtspunkt">Câmera · Alpen Park, Mirante</span><a href="https://camerasdaserra.com.br/cameras/152" target="_blank" rel="noopener" data-de="Live ↗">Ao vivo ↗</a></div>
+        <div class="cam-head"><span class="eyebrow" id="cam-name" data-de="Kamera · Alpen Park, Aussichtspunkt">Câmera · Alpen Park, Mirante</span><a class="cam-link" href="https://camerasdaserra.com.br/cameras/152" target="_blank" rel="noopener" data-de="Live ↗">Ao vivo ↗</a></div>
         <div class="cam-time" id="cam-time"></div>
       </figcaption>
     </figure>
@@ -384,11 +394,15 @@ body.alpen .alpen-view { display: block; }
   </div>
 </section>
 
-<section>
+<section id="sec-days">
   <h2 data-de="Nächste 10 Tage: Konsens">Próximos 10 dias: consenso</h2>
-  <p class="sub" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: von Sonnenaufgang bis Sonnenuntergang aus der Bewölkung der Modelle geschätzt (hohe, dünne Wolken zählen halb), abzüglich der Zeiträume mit wahrscheinlichem Regen. Vormittag und Nachmittag gelb nach erwarteter Sonne: kräftiges Gelb, fast durchgehend Sonne; helles Gelb, Sonne und Wolken (blau: Regen wahrscheinlich). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas do nascer ao pôr do sol pela nebulosidade dos modelos (nuvens altas e finas contam pela metade), descontando os períodos em que a chuva é provável. Manhã e tarde em amarelo pelo sol esperado: amarelo forte, sol em quase todo o período; amarelo claro, sol entre nuvens (em azul, chuva provável). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
+  <p class="sub" id="days-note" data-de="Tiefst- und Höchstwert: Median aller Quellen. Regen: Menge, falls es regnet (Median der Quellen, die Regen erwarten; die Wahrscheinlichkeit daneben sagt, ob es regnet); „leicht“ (unter 5 L/qm) und „stark“ (ab 15 L/qm) richten sich nach dieser Menge. ⚡ „Unwettergefahr“: ein Modell erwartet 10 L/qm oder mehr in einer Stunde; in 6 Monaten Prüfung erkannte das 5 von 6 Starkregen. Sonnenstunden: von Sonnenaufgang bis Sonnenuntergang aus der Bewölkung der Modelle geschätzt (hohe, dünne Wolken zählen halb), abzüglich der Zeiträume mit wahrscheinlichem Regen. Vormittag und Nachmittag gelb nach erwarteter Sonne: kräftiges Gelb, fast durchgehend Sonne; helles Gelb, Sonne und Wolken (blau: Regen wahrscheinlich). Die Regenwahrscheinlichkeit stammt aus 82 Ensemble-Szenarien von ECMWF und GFS (mindestens eine Stunde mit 0,2 L/qm oder mehr); das Etikett zeigt, wie einig sich diese Szenarien über Regen oder Trockenheit sind. Die vier Felder zeigen Nacht (0–6 Uhr), Vormittag, Nachmittag und Abend mit ihrer Regenwahrscheinlichkeit; für heute zählen nur die verbleibenden Stunden.">Mínima e máxima: mediana de todas as fontes. Chuva: quanto chove se chover (mediana das fontes que preveem chuva; a chance ao lado diz se vai chover); o texto diz "fraca" (menos de 5 mm) ou "forte" (15 mm ou mais) por esse volume. ⚡ "risco de temporal": algum modelo prevê 10 mm ou mais numa só hora; na conferência de 6 meses, avisou 5 de 6 aguaceiros. Horas de sol: estimadas do nascer ao pôr do sol pela nebulosidade dos modelos (nuvens altas e finas contam pela metade), descontando os períodos em que a chuva é provável. Manhã e tarde em amarelo pelo sol esperado: amarelo forte, sol em quase todo o período; amarelo claro, sol entre nuvens (em azul, chuva provável). A probabilidade de chuva vem de 82 cenários dos ensembles ECMWF e GFS (alguma hora com 0,2 mm ou mais); o selo diz quanto esses cenários concordam sobre chover ou não. Os quatro quadros mostram madrugada (0–6h), manhã, tarde e noite com a chance de chuva de cada período; para hoje contam só as horas que faltam.</p>
   <div class="days" id="days"></div>
 </section>
+
+<details class="fold phone-only" id="fold-days">
+  <summary><h2 data-de="So liest man die 10 Tage">Como ler os 10 dias</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
+</details>
 
 <details class="fold" id="fold-table">
   <summary><h2 data-de="Vergleich nach Quelle">Comparação por fonte</h2><span class="hint" data-de="Anzeigen">Mostrar</span></summary>
@@ -397,7 +411,7 @@ body.alpen .alpen-view { display: block; }
   <div class="legend"><span data-de="weicht 3 °C oder mehr vom Median ab">diverge 3 °C ou mais da mediana</span></div>
 </details>
 
-<section>
+<section id="sec-72h">
   <h2 data-de="Nächste 72 Stunden">Próximas 72 horas</h2>
   <p class="sub" data-de="Stündliche Temperatur jedes Modells (dünne Linien) und Median (dicke Linie). Darunter der stündliche Niederschlag: Median der Modelle (Linie) und Maximum (Balken).">Temperatura hora a hora de cada modelo (linhas finas) e mediana (linha grossa). Abaixo, chuva por hora: mediana dos modelos (linha) e máximo entre eles (barras).</p>
   <div class="charts">
@@ -864,7 +878,20 @@ function textToCat(t) {
 // ---------- câmera ----------
 // Photo and assessment both come from our Cloudflare Worker (avaliador-camera/), which keeps the
 // last evaluated photo and renews it at most once an hour. The live camera image is only a fallback.
-const CAM_IMG = 'https://files.rbt.psi.br/images/camerasdaserra/snapshots/6b2a92ec0060c503e4054038/thumbnail.jpg';
+const CAM_IMG = 'https://files.rbt.psi.br/images/camerasdaserra/snapshots/69273c83006be103e4cd49cd/thumbnail.jpg'; // Catedral: no faces to recognise
+// The Worker sends the Mirante photo or, while that camera has none (the park without power), the Catedral's
+const CAM_SHOWN = {
+  mirante: { page: 152, name: T('Câmera · Alpen Park, Mirante', 'Kamera · Alpen Park, Aussichtspunkt'),
+    alt: T('Foto mais recente da câmera do Mirante do Alpen Park, em Canela, voltada para leste', 'Neuestes Foto der Kamera am Aussichtspunkt des Alpen Park, Canela, Blick nach Osten') },
+  catedral: { page: 101, name: T('Câmera · Catedral de Pedra', 'Kamera · Catedral de Pedra'),
+    alt: T('Foto mais recente da câmera da Catedral de Pedra, em Canela, voltada para oeste', 'Neuestes Foto der Kamera an der Catedral de Pedra, Canela, Blick nach Westen') },
+};
+function labelCamera(id) {
+  const cam = CAM_SHOWN[id] || CAM_SHOWN.mirante;
+  $('cam-name').textContent = cam.name;
+  $('cam-img').alt = cam.alt;
+  document.querySelectorAll('.cam-link').forEach((a) => { a.href = `https://camerasdaserra.com.br/cameras/${cam.page}`; });
+}
 const CAM_WORKER = 'https://tempo-canela-camera.tempo-canela-camera.workers.dev/';
 
 let lastCam = null;
@@ -877,6 +904,7 @@ async function loadCamera() {
     if (!r.ok) throw new Error(body.error || 'HTTP ' + r.status);
     return body;
   } catch (e) {
+    labelCamera('catedral');
     $('cam-img').src = CAM_IMG + '?t=' + Math.floor(Date.now() / 3600e3);
     throw e;
   } finally { clearTimeout(t); }
@@ -908,14 +936,18 @@ const camFresh = (c) => c && c.summary && (Date.now() - new Date(c.image_time).g
 
 function renderCamera(c) {
   lastCam = c;
-  // The analysis uses three cameras; only the Mirante photo is shown, and it has its own time
+  // The analysis uses three cameras; only one photo is shown, and it has its own time
   const shot = c?.photo_time;
-  if (shot) $('cam-img').src = CAM_WORKER + 'foto?v=' + encodeURIComponent(shot);
+  if (shot) {
+    labelCamera(c.photo_camera);
+    $('cam-img').src = CAM_WORKER + 'foto?v=' + encodeURIComponent(shot);
+  }
   // A camera that stopped posting is said so, instead of showing an old photo as if it were now
   const frozen = shot && Date.now() - new Date(shot).getTime() > 90 * 60e3;
   $('cam-time').textContent = shot ? `${T('Foto das', 'Foto von')} ${camHm(shot)}${frozen ? T(' · câmera sem imagem nova', ' · Kamera ohne neues Bild') : ''}` : '';
   applyCameraToNow();
   renderOutlook();
+  renderUpdated();
 }
 
 function applyCameraToNow() {
@@ -1329,6 +1361,54 @@ function renderChangeNotice() {
   $('change-link').addEventListener('click', () => { $('fold-stats').open = true; });
 }
 
+// ---------- time of the last real update ----------
+// The newest of: the latest model run that Open-Meteo made available, and the latest camera/radar/satellite analysis.
+// Not the time the page was opened, which says nothing about how fresh the forecast is.
+// (GEM is left out: Open-Meteo's file for it stopped being updated.)
+const OM_RUNS = { ecmwf_ifs025: 'ECMWF IFS', ecmwf_aifs025_single: 'ECMWF AIFS', ncep_gfs013: 'GFS', ncep_aigfs025: 'AIGFS', dwd_icon: 'ICON', jma_gsm: 'JMA GSM',
+  meteofrance_arpege_world025: 'ARPEGE', ukmo_global_deterministic_10km: 'UKMO', cma_grapes_global: 'GRAPES' };
+let lastRun = null;
+async function loadLastRun() {
+  const runs = await Promise.all(Object.entries(OM_RUNS).map(([id, name]) => fetchWithTimeout(`https://api.open-meteo.com/data/${id}/static/meta.json`, 10000)
+    .then((m) => ({ name, at: m.last_run_availability_time * 1000 })).catch(() => null)));
+  return runs.filter((r) => r?.at > 0 && r.at <= Date.now()).sort((a, b) => b.at - a.at)[0] || null;
+}
+function renderUpdated() {
+  if (loading) return; // the header says "A atualizar…" meanwhile
+  const when = (ms) => {
+    const d = new Date(ms), day = localDate(d);
+    return (day === localDate(new Date()) ? '' : dm(day) + ' ') + d.toLocaleTimeString(LOCALE, { timeZone: LOC.tz, hour: '2-digit', minute: '2-digit' });
+  };
+  const photo = lastCam?.analyzed_at ? Date.parse(lastCam.analyzed_at) : 0;
+  const newest = Math.max(lastRun?.at || 0, photo);
+  $('updated').textContent = newest ? T('Última atualização: ', 'Letzte Aktualisierung: ') + when(newest) : T('Horário da atualização indisponível', 'Zeit der Aktualisierung nicht verfügbar');
+  const parts = [lastRun && T(`modelos: ${when(lastRun.at)} (${lastRun.name})`, `Modelle: ${when(lastRun.at)} (${lastRun.name})`),
+    photo && T(`câmera, radar e satélite: ${when(photo)}`, `Kamera, Radar und Satellit: ${when(photo)}`)].filter(Boolean);
+  $('updated').title = $('updated-detail').textContent = parts.length ? T('Última atualização · ', 'Letzte Aktualisierung · ') + parts.join(' · ') : '';
+}
+
+// ---------- phone layout ----------
+// On a phone: now, photo, details, the 10 days, 72 hours; then everything collapsed and, last, the state of the sources.
+// The blocks are moved (not only reordered by CSS) so that reading aloud and the keyboard follow the same order.
+const PHONE = window.matchMedia('(max-width: 820px)');
+function arrange() {
+  const phone = PHONE.matches, more = $('now-more');
+  document.body.classList.toggle('phone', phone);
+  if (phone) {
+    if (more) { more.open = true; $('cam').after(more); }
+    $('fold-days').append($('days-note'));
+    $('sec-days').after($('sec-72h'), $('fold-days'), $('fold-now'), $('fold-table'));
+    document.querySelector('.wrap > footer').before($('sec-status'));
+  } else {
+    if (more) $('now-main').append(more);
+    $('cam').after($('fold-now'));
+    $('days').before($('days-note'));
+    $('sec-days').after($('fold-days'), $('fold-table'), $('sec-72h'));
+    document.querySelector('header.top').after($('sec-status'));
+  }
+  more?.querySelector('summary').setAttribute('tabindex', phone ? '-1' : '0');
+}
+
 // ---------- rendering ----------
 const STATUS = [
   ['om', T('Open-Meteo · 10 modelos', 'Open-Meteo · 10 Modelle')], ['ens', 'Ensembles ECMWF + GFS'], ['metno', 'MET Norway'], ['wttr', 'wttr.in'], ['clima', 'Clima & Radar'], ['wo', 'Wetteronline'],
@@ -1344,6 +1424,7 @@ function renderStatus(st) {
 
 function renderNow(cur, sources) {
   const main = $('now-main');
+  $('now-more')?.remove(); // on a phone it sits below the photo, outside now-main
   if (cur) {
     const info = wmoInfo(cur.weather_code);
     const hm = (s) => s ? s.slice(11, 16) : '–';
@@ -1375,8 +1456,8 @@ function renderNow(cur, sources) {
             `Jetzt: Open-Meteo, bestes Modell für den Ort · Bewölkung ${fmt(cur.cloud_cover)} % · Luftdruck ${fmt(cur.pressure_msl)} hPa.`)}</p>
         </div>
       </details>`;
-    // On a computer screen there is room for the details; on a phone they stay collapsed
-    $('now-more').open = window.matchMedia('(min-width: 821px)').matches;
+    $('now-more').open = true;
+    arrange();
     lastCur = cur; lastNowSources = sources;
     applyCameraToNow();
     renderOutlook();
@@ -1728,13 +1809,15 @@ async function loadAll() {
   const track = (k, p) => p.then((v) => { st[k] = 'ok'; renderStatus(st); return v; }, (e) => { st[k] = e.name === 'AbortError' ? T('tempo esgotado', 'Zeitüberschreitung') : e.message; renderStatus(st); return null; });
   // The camera assessment can take several seconds, so it renders on its own without holding up the forecast
   if (!COMPACT) track('cam', loadCamera()).then(renderCamera); // the compact views show no camera: no paid analysis
-  const [om, cur, ens, metno, wttr, wo, clima, stats] = await Promise.all([
+  const [om, cur, ens, metno, wttr, wo, clima, stats, run] = await Promise.all([
     track('om', loadOpenMeteoModels()), track('om', loadOpenMeteoNow()).catch(() => null), track('ens', loadEnsemble()),
     track('metno', loadMetNo()), track('wttr', loadWttr()),
     PLACE ? null : track('wo', loadWetteronline()), PLACE ? null : track('clima', loadClimaRadar()), // Canela pages
     PLACE ? null : fetchWithTimeout(CAM_WORKER + 'stats', 15000).catch(() => null), // corrections learned in Canela
+    COMPACT ? null : loadLastRun(),
   ]);
   lastStats = stats;
+  lastRun = run || lastRun;
   renderChangeNotice();
   applyLearning(om || []);
   renderStats();
@@ -1757,10 +1840,12 @@ async function loadAll() {
   }
   const yr = $('yr-img'); yr.src = yr.src.split('?')[0] + '?t=' + Date.now();
   lastLoad = Date.now(); loading = false; $('refresh').disabled = false;
-  $('updated').textContent = T('Atualizado às ', 'Aktualisiert um ') + new Date().toLocaleTimeString(LOCALE, { timeZone: LOC.tz, hour: '2-digit', minute: '2-digit' });
+  renderUpdated();
 }
 
 applyStaticLang();
+arrange();
+PHONE.addEventListener('change', () => { arrange(); if (lastSources.length) renderCharts(lastSources); });
 document.querySelectorAll('details.fold').forEach((d) => d.addEventListener('toggle', () => {
   d.querySelector('.hint').textContent = d.open ? T('Ocultar', 'Ausblenden') : T('Mostrar', 'Anzeigen');
 }));
